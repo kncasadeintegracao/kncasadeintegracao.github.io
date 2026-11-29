@@ -219,7 +219,7 @@ REELS_SCENES = [
 ]
 def tpl_anim_reels(d, t0):
     w, h = 1080, 1920; pal = d["pal"]; sc = ""
-    scenes = getattr(_m, 'REELS_SCENES', REELS_SCENES)
+    scenes = d.get('scenes') or getattr(_m, 'REELS_SCENES', REELS_SCENES)
     for i, (a, b, kind, ph, html) in enumerate(scenes):
         if kind == "photo":
             bg = f"<div class='ph' style=\"background:url('file://{ph}') 50% 50%/cover\"></div><div style='position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,34,36,.35),rgba(12,34,36,.2) 35%,rgba(12,34,36,.9) 80%)'></div>"
@@ -251,7 +251,7 @@ STATIC = dict(framed=tpl_framed, text=tpl_text_page, fullphoto=tpl_fullphoto, cl
 ANIM = dict(anim_anel=tpl_anim_anel, anim_seda=tpl_anim_seda, anim_reels=tpl_anim_reels)
 
 with sync_playwright() as pw:
-    br = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--allow-file-access-from-files"])
+    br = pw.chromium.launch(**({"executable_path": "/usr/bin/google-chrome"} if os.path.exists("/usr/bin/google-chrome") else {}), args=["--allow-file-access-from-files"])
     for d in pieces:
         if ONLY and d["id"] not in ONLY: continue
         w, h = dims(d["size"])
