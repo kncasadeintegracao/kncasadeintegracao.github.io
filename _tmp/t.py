@@ -2,7 +2,7 @@ import json, traceback
 try:
     from faster_whisper import WhisperModel
     import subprocess, numpy as np
-    raw = subprocess.run(["ffmpeg","-v","error","-i","_tmp/a.ogg","-f","s16le","-ac","1","-ar","16000","-"],capture_output=True,check=True).stdout
+    raw = open("_tmp/a.raw","rb").read()
     audio = np.frombuffer(raw, np.int16).astype(np.float32)/32768
     m = WhisperModel("medium", device="cpu", compute_type="int8")
     segs, _ = m.transcribe(audio, language="pt", word_timestamps=True, vad_filter=True)
