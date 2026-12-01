@@ -1,0 +1,24 @@
+name: Transcrição temporária
+on:
+  push:
+    branches: [transcricao-tmp]
+    paths: ["_tmp/a.ogg"]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q faster-whisper
+      - run: |
+          python3 - <<'PY'
+          from faster_whisper import WhisperModel
+          import json
+          m=WhisperModel("medium",device="cpu",compute_type="int8")
+          segs,_=m.transcribe("_tmp/a.ogg",language="pt",word_timestamps=True,vad_filter=True)
+          out=[{"s":s.start,"e":s.end,"t":s.text,"w":[[w.start,w.end,w.word] for w in s.words]} for s in segs]
+          json.dump(out,open("_tmp/tr.json","w"),ensure_ascii=False,indent=0)
+          PY
+          git config user.name "KN Casa de Integração"; git config user.email "kncasadeintegracao@gmail.com"
+          git rm -q _tmp/a.ogg; git add _tmp/tr.json; git commit -m "transcrição [skip ci]"; git push
