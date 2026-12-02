@@ -201,7 +201,7 @@ def main():
         post = json.load(open(f, encoding="utf-8"))
         if post.get("status") == "aprovado" and chegou_a_hora(post):
             fila.append((post.get("agendar_para", ""), f, post))
-    fila.sort(key=lambda x: x[0])
+    fila.sort(key=lambda x: (x[0], x[1]))  # mesmo horário: a pasta define a ordem (o story sai depois do post)
     if not fila:
         print("Nada para publicar agora.")
         return
