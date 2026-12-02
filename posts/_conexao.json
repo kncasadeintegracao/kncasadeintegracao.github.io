@@ -1,7 +1,18 @@
 {
   "id": "17841473570396419",
-  "followers_count": 4607,
-  "media_count": 339,
+  "followers_count": 4625,
+  "media_count": 351,
   "username": "kncasadeintegracao",
-  "conferido_em": "2026-11-26 10:28"
+  "conferido_em": "2026-12-02 13:55",
+  "comentarios": "ok",
+  "permissoes": [
+    "pages_show_list",
+    "instagram_basic",
+    "instagram_manage_comments",
+    "instagram_manage_insights",
+    "instagram_content_publish",
+    "instagram_manage_messages",
+    "pages_read_engagement",
+    "public_profile"
+  ]
 }
