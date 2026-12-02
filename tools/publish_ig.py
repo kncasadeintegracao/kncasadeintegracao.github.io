@@ -9,6 +9,7 @@ Tipos aceitos:
   carrossel  -> "imagens" (lista; arquivos .mp4 entram como vídeo), "legenda"
   imagem     -> "imagem", "legenda"
   story      -> "midia" (imagem .jpg/.png ou vídeo .mp4)
+  (opcional) -> "primeiro_comentario": texto publicado como primeiro comentário
   site       -> "acao": "trocar_index" ("arquivo") ou "revelar" ("marcador")
 
 Depois de publicar, se o post tiver "site_marcador", o link do Instagram é
@@ -116,6 +117,15 @@ def publicar_instagram(post, f):
     if link:
         post["permalink"] = link
         salvar(post, f)
+    if post.get("primeiro_comentario"):
+        # continuação do texto, publicada pelo próprio perfil logo abaixo do post
+        try:
+            time.sleep(20)
+            cid_com = call("POST", f"{mid}/comments", message=post["primeiro_comentario"]).get("id")
+            post["comentario_id"] = cid_com
+        except ErroAPI as e:
+            post["erro_comentario"] = str(e)[:400]
+        salvar(post, f)
     return link
 
 
@@ -171,6 +181,18 @@ def main():
     if len(sys.argv) > 1 and sys.argv[1] == "teste":
         info = call("GET", IG, fields="id,username,followers_count,media_count")
         info["conferido_em"] = agora_sp()
+        # verifica se a conexão tem permissão para ler/escrever comentários
+        try:
+            ultimo = call("GET", f"{IG}/media", fields="id", limit="1")["data"][0]["id"]
+            call("GET", f"{ultimo}/comments", fields="id", limit="1")
+            info["comentarios"] = "ok"
+        except (ErroAPI, KeyError, IndexError) as e:
+            info["comentarios"] = "sem permissão: " + str(e)[:300]
+        try:
+            perms = call("GET", "me/permissions").get("data", [])
+            info["permissoes"] = [x["permission"] for x in perms if x.get("status") == "granted"]
+        except ErroAPI as e:
+            info["permissoes"] = "não consultado: " + str(e)[:200]
         json.dump(info, open("posts/_conexao.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         print("Conexão OK:", info)
         return
