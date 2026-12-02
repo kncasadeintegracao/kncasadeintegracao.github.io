@@ -1,7 +1,17 @@
 name: Publicar no Instagram da KN
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # Horários exatos da grade (UTC = horário de Brasília + 3 h). O GitHub
+    # ignora boa parte das execuções de "a cada 10 minutos"; horários fixos
+    # fora da virada da hora costumam rodar com pouco atraso.
+    - cron: "31 10 * * *"      # 7h31 (vídeos da Dra. Katheryne)
+    - cron: "31 15 * * *"      # 12h31 (site 12h29 e carrossel 12h30)
+    - cron: "37 15 * * *"      # 12h37 (story 12h35)
+    - cron: "31 22 * * *"      # 19h31 (site 19h29, Reels/carrossel 19h30)
+    - cron: "37 22 * * *"      # 19h37 (story 19h35)
+    - cron: "31 13 * * 6"      # sábado 10h31 (story da pergunta)
+    - cron: "1 20 * * 6"       # sábado 17h01 (story de agendamento)
+    - cron: "47 */2 * * *"     # reserva, a cada 2 horas
   push:
     branches: [main]
     paths: ["posts/**/post.json", "posts/teste.txt"]
