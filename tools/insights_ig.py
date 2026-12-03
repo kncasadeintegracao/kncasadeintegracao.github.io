@@ -66,7 +66,7 @@ def gc(path, **p):
 if GC:
     hoje = datetime.date.today()
     def periodo(d0, d1):
-        a = (hoje - datetime.timedelta(days=d0)).isoformat(); b = (hoje - datetime.timedelta(days=d1)).isoformat()
+        a = (hoje - datetime.timedelta(days=d0)).isoformat(); b = (hoje - datetime.timedelta(days=d1 - 1)).isoformat()  # fim exclusivo: inclui o dia de hoje
         return {"inicio": a, "fim": b, "total": gc("stats/total", start=a, end=b),
                 "paginas_e_cliques": gc("stats/hits", start=a, end=b, limit=50),
                 "origens": gc("stats/toprefs", start=a, end=b, limit=20)}
