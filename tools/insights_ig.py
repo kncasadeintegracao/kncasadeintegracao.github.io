@@ -52,5 +52,26 @@ def limpa(o):
     if isinstance(o, dict): return {k: limpa(v) for k, v in o.items() if k != "paging"}
     if isinstance(o, list): return [limpa(v) for v in o]
     return o
+
+# ---- Site (GoatCounter): visitas, páginas, origem e cliques nos botões ----
+GC = os.environ.get("GC_TOKEN", "").strip()
+def gc(path, **p):
+    req = urllib.request.Request(f"https://kncasadeintegracao.goatcounter.com/api/v0/{path}?{urllib.parse.urlencode(p)}",
+                                 headers={"Authorization": f"Bearer {GC}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except Exception as e:
+        return {"erro": str(getattr(e, "read", lambda: str(e).encode())()[:300])}
+if GC:
+    hoje = datetime.date.today()
+    def periodo(d0, d1):
+        a = (hoje - datetime.timedelta(days=d0)).isoformat(); b = (hoje - datetime.timedelta(days=d1)).isoformat()
+        return {"inicio": a, "fim": b, "total": gc("stats/total", start=a, end=b),
+                "paginas_e_cliques": gc("stats/hits", start=a, end=b, limit=50),
+                "origens": gc("stats/toprefs", start=a, end=b, limit=20)}
+    out["site"] = {"ultimos_7d": periodo(7, 0), "7d_anteriores": periodo(14, 7), "ultimos_30d": periodo(30, 0)}
+else:
+    out["site"] = {"aviso": "GC_TOKEN ainda não cadastrado no GitHub; estatísticas do site indisponíveis."}
 out = limpa(out)
 open("/tmp/insights.json", "w").write(json.dumps(out, ensure_ascii=False))
