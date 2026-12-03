@@ -1320,4 +1320,29 @@ document.querySelectorAll('a[href^="https://wa.me/'+KIKA+'"]').forEach(function(
 <!-- /KIKA -->
 
 <script>(function(){try{var t=document.getElementById('rf-teaser');if(!t)return;var li=document.querySelector('.rf-serie li[hidden]');if(!li){t.remove();return}var b=li.querySelector('b');var tx=b?b.textContent.split(' · '):[];var d=tx[0]||'',tt=tx[1]||'';var algum=document.querySelector('.rf-serie li:not([hidden])');t.innerHTML=(algum?'':'')+'<b>Em breve, '+d+'</b>: “'+tt+'”. Volte aqui para ler o conteúdo completo, que abre no dia dele. 💚';}catch(e){}})();</script>
+
+<!-- CONTADOR DE VISITAS (GoatCounter: sem cookies, sem dados pessoais; invisível ao visitante) -->
+<script>
+window.goatcounter={no_onload:true};
+(function(){
+  function conta(path,title,evento){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title||path,event:!!evento});}catch(e){}}
+  window.knConta=conta;
+  // visita inicial
+  window.addEventListener('load',function(){setTimeout(function(){conta('/'+(location.hash||'').replace('#','')||'/', document.title);},400);});
+  // troca de aba/seção do site
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest&&ev.target.closest('[data-go],[data-tab]');
+    if(b){var v=b.dataset.go||b.dataset.tab; var a=b.dataset.anchor?('#'+b.dataset.anchor):''; setTimeout(function(){conta('/'+v+a,'Seção: '+v+(a?' '+a:''));},50);}
+    var l=ev.target.closest&&ev.target.closest('a,button');
+    if(!l)return;
+    var h=(l.getAttribute('href')||'')+' '+(l.getAttribute('onclick')||'');
+    var art=l.closest('article'); var onde=art&&art.id?(' ('+art.id+')'):'';
+    if(/wa\.me|whatsapp/i.test(h)) conta('clique-whatsapp','Clique no WhatsApp'+onde,true);
+    else if(/kikaOpen/.test(h)) conta('clique-kika','Abriu a Kika'+onde,true);
+    else if(/instagram\.com/i.test(h)) conta('clique-instagram','Clique no Instagram'+onde,true);
+    else if(/^tel:/i.test(h)) conta('clique-telefone','Clique no telefone'+onde,true);
+  },true);
+})();
+</script>
+<script data-goatcounter="https://kncasadeintegracao.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
