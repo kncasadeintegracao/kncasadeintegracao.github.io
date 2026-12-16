@@ -28,3 +28,9 @@ Selo discreto no topo (logo KN + "Katheryne Solange Muniz Nazer – RT" + creden
 Legendas terminam com assinatura, slogan e "© 2026 KN Casa de Integração®. Todos os direitos reservados."
 Textos autorais, fontes citadas, sem plágio e sem cara de IA. Sem nomes de campanhas de mês colorido.
 Publicar só depois de ela aprovar ("pode publicar").
+
+## Tom de fim de ano (pedido da Dra. Katheryne em 16/12/2026)
+Da quarta, 16/12, até a semana de 4 a 10/1/2027: tom de esperança, alegria e encontro, dentro de cada tema.
+Nada de foco em dor, conflito ou defesa; quando houver frase sobre procurar ajuda, ela fica leve.
+Temas propostos: 21–27/12 "Natal e presença: os encontros que aquecem"; 28/12–3/1 "Ano novo com sonhos possíveis"; 4–10/1 "Começar o ano cuidando de si".
+Reels sempre com trilha de uso livre embutida (a de 16/12 foi composta pelo Claude: `music.py`, piano suave).
