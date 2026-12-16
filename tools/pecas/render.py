@@ -247,7 +247,58 @@ def tpl_anim_reels(d, t0):
     body = f"{sc}<canvas id='cv' width='{w}' height='{h}' style='position:absolute;inset:0;pointer-events:none;z-index:4'></canvas>{seal(pal, True)}{foot(pal, None, True)}"
     return page(w, h, css, body, js)
 
-STATIC = dict(framed=tpl_framed, text=tpl_text_page, fullphoto=tpl_fullphoto, closing=tpl_closing, storypost=tpl_storypost, ask=tpl_ask)
+def _confetti(w, h, seed=7, n=70, avoid=None):
+    import random
+    rnd = random.Random(seed); out = ""
+    cols = ["#D9B86E", "#F3E4C7", "#FFFFFF", "#E8C987", "#9FC9C6"]
+    for _ in range(n):
+        x, y = rnd.uniform(0, w), rnd.uniform(0, h)
+        if avoid and avoid[0] < x < avoid[2] and avoid[1] < y < avoid[3]: continue
+        if y < 150 and 180 < x < w - 180: continue
+        if y > h - 90: continue
+        c = rnd.choice(cols); o = rnd.uniform(.35, .9); r = rnd.uniform(4, 11); k = rnd.random()
+        if k < .45: out += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="{c}" opacity="{o:.2f}"/>'
+        elif k < .8: out += f'<rect x="{x:.0f}" y="{y:.0f}" width="{r*2.6:.0f}" height="{r*.9:.0f}" rx="3" fill="{c}" opacity="{o:.2f}" transform="rotate({rnd.uniform(0,180):.0f} {x:.0f} {y:.0f})"/>'
+        else:
+            s = r * 1.6
+            out += f'<path d="M{x:.0f} {y-s:.0f} L{x+s*.3:.0f} {y-s*.3:.0f} L{x+s:.0f} {y:.0f} L{x+s*.3:.0f} {y+s*.3:.0f} L{x:.0f} {y+s:.0f} L{x-s*.3:.0f} {y+s*.3:.0f} L{x-s:.0f} {y:.0f} L{x-s*.3:.0f} {y-s*.3:.0f}Z" fill="{c}" opacity="{o:.2f}"/>'
+    return f'<svg width="{w}" height="{h}" style="position:absolute;inset:0;z-index:1">{out}</svg>'
+
+def tpl_festa(d):
+    # capa de aviso festivo: datas grandes, confete dourado
+    w, h = dims(d["size"]); pal = d["pal"]
+    body = f"""<div style="position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 35%,#2E7477 0%,#1F5558 50%,#143A3D 100%)"></div>
+    {_confetti(w, h, n=170, avoid=(90, 330, w-90, h-170))}{seal(pal, True)}
+    <div style="position:absolute;top:250px;left:80px;right:80px;bottom:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:26px;color:#fff;z-index:3">
+      <div class="k" style="color:#D9B86E">{d['k']}</div>
+      <div style="display:flex;align-items:center;gap:34px;font-family:CG;font-weight:600;font-size:150px;line-height:1">
+        <span>{d['d1']}</span><svg width="110" height="40" viewBox="0 0 110 40"><path d="M2 20H100M84 4l18 16-18 16" stroke="#D9B86E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{d['d2']}</span></div>
+      <div class="t" style="font-size:70px;max-width:880px">{d['t']}</div>
+      <div class="rule" style="background:#D9B86E"></div>
+      <div class="s" style="font-size:34px;color:#D7E6E3;max-width:820px">{d['s']}</div>
+      <div class="cta" style="color:#D9B86E;font-size:28px">{d.get('cta','')}</div>
+    </div>{foot(pal, d.get('page'), True)}"""
+    return page(w, h, "", body)
+
+PAW = '<g><ellipse cx="0" cy="14" rx="20" ry="17"/><ellipse cx="-21" cy="-10" rx="8" ry="11"/><ellipse cx="-7" cy="-21" rx="8" ry="11"/><ellipse cx="9" cy="-21" rx="8" ry="11"/><ellipse cx="23" cy="-9" rx="8" ry="11"/></g>'
+def tpl_paws(d):
+    # cartão com trilha de patinhas desenhada (sem foto)
+    w, h = dims(d["size"]); pal = d["pal"]
+    steps = [(150, 600, 0), (290, 470, 0), (440, 590, 0), (590, 450, 0), (740, 560, 0), (890, 410, 0)]
+    paws = "".join(f'<g transform="translate({x} {y}) rotate(62) scale({1.55 + i*0.07:.2f})" fill="{pal["ac"] if i % 2 else pal["fg"]}" opacity="{0.3 + i*0.12:.2f}">{PAW}</g>' for i, (x, y, r) in enumerate(steps))
+    heart = f'<path transform="translate(905 230) scale(3)" fill="#C0756A" d="M12 21s-8-4.6-8-11a5 5 0 0 1 8-3.9A5 5 0 0 1 20 10c0 6.4-8 11-8 11z"/>'
+    num = f'<div class="num" style="flex:none;background:{pal["ac"]};color:{pal["bg"]}">{d["num"]}</div>' if d.get("num") else ""
+    body = f"""<div style="position:absolute;inset:0;background:{pal['bg']}"></div>{blobs(pal,w,h)}{seal(pal)}
+    <svg width="{w}" height="{h}" style="position:absolute;inset:0;z-index:2">{paws}{heart}</svg>
+    <div style="position:absolute;top:720px;bottom:110px;left:96px;right:96px;display:flex;flex-direction:column;justify-content:center;gap:24px;z-index:3">
+      {num}<div class="k" style="color:{pal['ac']}">{d['k']}</div>
+      <div class="t" style="font-size:92px;color:{pal['fg']}">{d['t']}</div>
+      <div class="rule" style="background:{pal['ac']}"></div>
+      <div class="s" style="font-size:34px;color:{pal['sub']}">{d.get('s','')}</div>
+    </div>{foot(pal, d.get('page'))}"""
+    return page(w, h, "", body)
+
+STATIC = dict(festa=tpl_festa, paws=tpl_paws, framed=tpl_framed, text=tpl_text_page, fullphoto=tpl_fullphoto, closing=tpl_closing, storypost=tpl_storypost, ask=tpl_ask)
 ANIM = dict(anim_anel=tpl_anim_anel, anim_seda=tpl_anim_seda, anim_reels=tpl_anim_reels)
 
 with sync_playwright() as pw:
