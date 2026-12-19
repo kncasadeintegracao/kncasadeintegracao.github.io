@@ -8,7 +8,7 @@ URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files
 VOZ = dict(travessa=(1.62, 1.20, 1.5, 1.08), doce=(1.48, 1.18, 1.2, .98), adolescente=(1.25, 1.10, 1.35, 1.05))  # tom, timbre, expressividade, ritmo
 FONEMAS = []  # a leitura natural já sai "QUÍ-tchi" e "CÁ-tchi"; alongar a vogal embola os nomes
 PAUSA = {"/": .35, "//": 1.0, "…": .6, "...": .6}  # segundos
-DIZ = [(r"\bKitty\b", "Quíti"), (r"\bKathy\b", "Cáti"), (r"\bKN\b", "cá êne"), (r"®", ""), (r"…", "...")]  # pronúncia definida pela Dra. Kathy
+DIZ = [(r"\bKitty\b", "Quíti"), (r"\bKathy\b", "Cáti"), (r"\bKN\b", "cá êne"), (r"\b[Hh](ablar|ABLAR)\b", "ablar"), (r"®", ""), (r"…", "...")]  # pronúncia definida pela Dra. Kathy
 
 def fala(linhas, voz, saida):
     import numpy as np, pyworld as pw, soundfile as sf
@@ -27,6 +27,7 @@ def fala(linhas, voz, saida):
             if not re.search(r"\w", tx): continue
             dito = tx.strip()
             for a, b in DIZ: dito = re.sub(a, b, dito)
+            dito = re.sub(r"\b[A-ZÀ-Ú]{3,}\b", lambda w: w.group(0).lower(), dito)
             if q+1 < len(partes) and partes[q+1] in PAUSA and dito[-1].isalnum(): dito += ","
             viva = "!" in tx; fon = k.tokenizer.phonemize(dito, "pt-br")
             for c, d in FONEMAS: fon = fon.replace(c, d)
