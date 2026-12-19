@@ -1,11 +1,13 @@
 """Modelo "A Kitty fala" da KN Casa de Integração®: foto parada, balão de gibi, voz da Kitty e legenda.
 Uso:  python3 kitty.py falas.txt --saida Kitty_tema [--voz travessa|doce|adolescente] [--foto foto.jpg] [--balao "Ouça o que eu|estou pensando…"] [--so-foto]
-falas.txt: uma fala curta por linha. Só a foto do modelo: --so-foto. Saída: <saida>.jpg (capa) e <saida>.mp4 (Reels e story).
+falas.txt: uma fala curta por linha (cada linha já termina em pausa). Dentro da linha: reticências = pausa média; / = pausa curta; // = pausa longa (as barras não aparecem na legenda). Só a foto do modelo: --so-foto. Saída: <saida>.jpg (capa) e <saida>.mp4 (Reels e story).
 Precisa de: ffmpeg com rubberband, playwright/chromium e pip install kokoro-onnx pyworld soundfile pillow. O modelo de voz (licença Apache 2.0, uso comercial livre) é baixado na primeira vez."""
 import argparse, json, math, os, re, subprocess, sys, urllib.request
 AQUI = os.path.dirname(os.path.abspath(__file__)); CACHE = os.environ.get("KITTY_CACHE", os.path.expanduser("~/.cache/kitty_voz"))
 URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 VOZ = dict(travessa=(1.62, 1.20, 1.5, 1.08), doce=(1.48, 1.18, 1.2, .98), adolescente=(1.25, 1.10, 1.35, 1.05))  # tom, timbre, expressividade, ritmo
+FONEMAS = [("kˈitʃi", "kˈiːtʃi")]  # QUÍ-tchi, com força no "qui" (Kathy = CÁ-tchi)
+PAUSA = {"/": .35, "//": 1.0, "…": .6, "...": .6}  # segundos
 DIZ = [(r"\bKitty\b", "Quíti"), (r"\bKathy\b", "Cáti"), (r"\bKN\b", "cá êne"), (r"®", ""), (r"…", "...")]  # pronúncia definida pela Dra. Kathy
 
 def fala(linhas, voz, saida):
@@ -16,14 +18,24 @@ def fala(linhas, voz, saida):
         p = f"{CACHE}/{f}"
         if not os.path.exists(p): urllib.request.urlretrieve(URL + f, p + ".tmp"); os.rename(p + ".tmp", p)
     k = Kokoro(f"{CACHE}/kokoro-v1.0.onnx", f"{CACHE}/voices-v1.0.bin"); f0m, fm, ex, vel = VOZ[voz]; o = []; tm = []; pos = 0
-    for tx in linhas:
-        dito = tx
-        for a, b in DIZ: dito = re.sub(a, b, dito)
-        viva = "!" in tx; x, sr = k.create(dito, voice="pf_dora", speed=1.08 if viva else 1.02, lang="pt-br"); x = np.trim_zeros(x).astype(np.float64)
-        f0, t = pw.harvest(x, sr, f0_floor=90, f0_ceil=600); sp = pw.cheaptrick(x, f0, t, sr); ap = pw.d4c(x, f0, t, sr); v = f0 > 0; m = np.exp(np.log(f0[v]).mean())
-        f1 = f0.copy(); f1[v] = m*(f0[v]/m)**ex*f0m*(1.07 if viva else 1.03 if "?" in tx else .98); n = sp.shape[1]; ix = np.arange(n)/fm; b = np.arange(n)
-        y = pw.synthesize(f1, np.exp(np.stack([np.interp(ix, b, np.log(r)) for r in sp])).copy(order="C"), np.stack([np.interp(ix, b, r) for r in ap]).copy(order="C"), sr)
-        tm.append([pos/sr/vel, (pos+len(y))/sr/vel]); z = np.zeros(int((.38 if "?" in tx or "…" in tx else .3)*sr)); o += [y, z]; pos += len(y)+len(z)
+    sil = lambda s: np.zeros(int(s*vel*sr))
+    for linha in linhas:
+        partes = [q for q in re.split(r"(//|/|…|\.\.\.)", linha) if q.strip()]; ini = None; sr = 24000
+        for q, tx in enumerate(partes):
+            if tx in PAUSA:
+                z = sil(PAUSA[tx]); o.append(z); pos += len(z); continue
+            if not re.search(r"\w", tx): continue
+            dito = tx.strip()
+            for a, b in DIZ: dito = re.sub(a, b, dito)
+            if q+1 < len(partes) and partes[q+1] in PAUSA and dito[-1].isalnum(): dito += ","
+            viva = "!" in tx; fon = k.tokenizer.phonemize(dito, "pt-br")
+            for c, d in FONEMAS: fon = fon.replace(c, d)
+            x, sr = k.create(fon, voice="pf_dora", speed=1.04 if viva else 1.0, is_phonemes=True); x = np.trim_zeros(x).astype(np.float64)
+            f0, t = pw.harvest(x, sr, f0_floor=90, f0_ceil=600); sp = pw.cheaptrick(x, f0, t, sr); ap = pw.d4c(x, f0, t, sr); v = f0 > 0; m = np.exp(np.log(f0[v]).mean())
+            f1 = f0.copy(); f1[v] = m*(f0[v]/m)**ex*f0m*(1.07 if viva else 1.03 if "?" in tx else .98); n = sp.shape[1]; ix = np.arange(n)/fm; b = np.arange(n)
+            y = pw.synthesize(f1, np.exp(np.stack([np.interp(ix, b, np.log(r)) for r in sp])).copy(order="C"), np.stack([np.interp(ix, b, r) for r in ap]).copy(order="C"), sr)
+            ini = pos if ini is None else ini; o.append(y); pos += len(y); fim = pos
+        tm.append([ini/sr/vel, fim/sr/vel]); z = sil(.75 if "?" in linha else .6); o.append(z); pos += len(z)
     y = np.concatenate(o); sf.write(saida + ".wav", y/np.abs(y).max()*.9, sr)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", saida + ".wav", "-af", f"rubberband=tempo={vel}:formant=preserved,highpass=f=120,equalizer=f=3200:t=q:w=1:g=2.5,acompressor=threshold=-20dB:ratio=2.5:makeup=3,loudnorm=I=-15:TP=-1.5", "-ar", "44100", saida + "_voz.wav"], check=True); os.remove(saida + ".wav")
     return tm
@@ -52,7 +64,7 @@ if __name__ == "__main__":
     A = argparse.ArgumentParser(); A.add_argument("falas"); A.add_argument("--saida", default="Kitty"); A.add_argument("--voz", default="travessa", choices=VOZ); A.add_argument("--foto", default=AQUI + "/kitty_natal.jpg"); A.add_argument("--balao", default="Ouça o que eu|estou pensando…"); A.add_argument("--so-foto", action="store_true"); a = A.parse_args()
     from playwright.sync_api import sync_playwright
     from PIL import Image
-    linhas = [l.strip() for l in open(a.falas, encoding="utf-8") if l.strip()]; tm = [] if a.so_foto else fala(linhas, a.voz, a.saida); pag = os.path.abspath(a.saida + ".html"); open(pag, "w", encoding="utf-8").write(html(linhas, tm, os.path.abspath(a.foto), a.balao))
+    linhas = [l.strip() for l in open(a.falas, encoding="utf-8") if l.strip()]; tm = [] if a.so_foto else fala(linhas, a.voz, a.saida); linhas = [re.sub(r"\s+", " ", l.replace("/", " ")).strip() for l in linhas]; pag = os.path.abspath(a.saida + ".html"); open(pag, "w", encoding="utf-8").write(html(linhas, tm, os.path.abspath(a.foto), a.balao))
     with sync_playwright() as pw:
         b = pw.chromium.launch(args=["--allow-file-access-from-files"]); g = b.new_page(viewport=dict(width=1080, height=1920)); g.goto("file://" + pag); g.evaluate("document.fonts.ready"); g.wait_for_timeout(500)
         g.evaluate("render(-1)"); g.screenshot(path=a.saida + ".png"); i = Image.open(a.saida + ".png").convert("RGB"); Image.frombytes("RGB", i.size, i.tobytes()).save(a.saida + ".jpg", quality=95); os.remove(a.saida + ".png")
