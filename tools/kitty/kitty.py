@@ -6,7 +6,7 @@ import argparse, json, math, os, re, subprocess, sys, urllib.request
 AQUI = os.path.dirname(os.path.abspath(__file__)); CACHE = os.environ.get("KITTY_CACHE", os.path.expanduser("~/.cache/kitty_voz"))
 URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 VOZ = dict(travessa=(1.62, 1.20, 1.5, 1.08), doce=(1.48, 1.18, 1.2, .98), adolescente=(1.25, 1.10, 1.35, 1.05))  # tom, timbre, expressividade, ritmo
-FONEMAS = [("kˈitʃi", "kˈiːtʃi")]  # QUÍ-tchi, com força no "qui" (Kathy = CÁ-tchi)
+FONEMAS = []  # a leitura natural já sai "QUÍ-tchi" e "CÁ-tchi"; alongar a vogal embola os nomes
 PAUSA = {"/": .35, "//": 1.0, "…": .6, "...": .6}  # segundos
 DIZ = [(r"\bKitty\b", "Quíti"), (r"\bKathy\b", "Cáti"), (r"\bKN\b", "cá êne"), (r"®", ""), (r"…", "...")]  # pronúncia definida pela Dra. Kathy
 
