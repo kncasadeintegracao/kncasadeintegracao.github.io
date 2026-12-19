@@ -40,3 +40,12 @@ Fotos de banco só com luz do dia e fundo claro, SEM filtro ou degradê escuro p
 Modelo atual: `render_i.py` (modelos photo, art, story, closing, end), `arte.js` (ilustrações: tree, cups, houses, table, letter, people, basket, music, lights, toast, gift, hammock, toys, hug, noel, luz, pulso), `content_i.py` (semana 21 a 27/12) e `assemble_i.py` (quadro).
 `FRAME=1 OUTDIR=prev python3 render_i.py` gera só quadros de conferência. Não usar mais os modelos fullphoto, closing e anim_reels do `render.py`, que escurecem a imagem.
 Trilhas: `music.py` (piano suave) e `music_festa.py` (sinos e palmas, animada).
+
+## REELS SEMANAL DA KITTY (pedido da Dra. Katheryne em 19/12/2026; vale toda semana e entra na grade)
+Toda semana tem um Reels da Kitty falando, além do Reels da Dra. Katheryne (quando ela mandar vídeo; nunca cobrar). Entra no quadro de aprovação de domingo como as outras peças e só vai ao ar depois do "pode publicar".
+- Formato fixo: foto parada da Kitty, balão "Ouça o que eu estou pensando…", etiqueta com o tema da semana, etiqueta "Kitty*", asterisco da AAA, marca d'água e legenda na tela. Tudo em `tools/kitty/LEIAME.md`.
+- Imagem: alternar as fotos e os recortes de `tools/kitty/skins/recortes/` (e as novas que ela mandar), com cenário claro e ilustrado do tema da semana.
+- Texto: escrito por você, dentro do tema da semana, até 800 caracteres, no tom do `falas_2026-12_natal_ano_novo.txt`: adolescente sapeca, frases curtas, ganchos, "AFF…", "DEMOROU…", provoca os "humanos" com carinho. Abre com "Au, au, au! Tá… vou HABLAR!" e fecha com "Por mais carinhos… e petiscos! / Em troca: puladas e LAMBEIJOS! / Barriga à disposição. Que mais? / Tá? Sempre isso! / Au, au, au! / Pateado: Kitty!".
+- Voz: sempre a voz A. Receita: `voz_base.py` + `voz_sonhos_2027.py` (frases novas, cada uma transcrita e regravada até sair clara; as frases fixas saem prontas de `frases_prontas.flac` e `frases_prontas.json`, que são o `v1_b.wav` e o `v1.json` dos roteiros) e `monta_sonhos.py` / `sonhos.sh` (vídeo). Modelos para baixar: ver o começo de `voz_menina.py`.
+- Publicação: Reels + o mesmo vídeo nos stories, em partes de até 60 s cortadas numa pausa + campo Kitty "habla" no Início do site (a fala nova vai para cima e a anterior vira miniatura). Modelo: posts/2026-12-19-1715-*.
+- Horário: sábado, 10h30 (proposto à Dra. Katheryne; seguir o que ela decidir). Exceção: na semana de 28/12 a 3/1, a fala é "Sonhos para 2027", na quinta, 31/12, às 12h30, no lugar do carrossel das 12h30; não criar outra fala nem outra peça nesse horário.
