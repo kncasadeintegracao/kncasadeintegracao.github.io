@@ -56,3 +56,4 @@ Como fazer no index_novo: o cartão do texto autoral novo entra com ` hidden dat
 
 ## KITTY: "A KATHY INTERPRETA" (pedido da Dra. Katheryne em 19/12/2026)
 Toda fala da Kitty leva, na legenda do Instagram e no campo Kitty "habla" do site (embaixo do vídeo), a parte "A KATHY INTERPRETA": a leitura da Dra. Katheryne sobre o que a Kitty disse, na voz dela, curta, com um conceito da psicologia ou da psicanálise em linguagem simples e a fonte citada.
+PEÇA INTEIRA OU NADA (cobrança da Dra. Katheryne em 19/12/2026): vídeo, legenda com "A KATHY INTERPRETA" e bloco `kh-int` no site saem juntos, todos aprovados antes. Se faltar uma parte, avisar ANTES de publicar, nunca depois. Depois de publicar no site, mandar a imagem de como ficou.

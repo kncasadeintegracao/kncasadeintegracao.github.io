@@ -464,7 +464,7 @@ body::before{background:#1F5558}
     </div>
     <!-- KITTY HABLA: fala mais recente em cima; as anteriores viram miniaturas em "kh-antes" -->
     <div class="wrap" id="kitty-habla" style="display:flex;flex-direction:column;gap:14px">
-      <style>.kh{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}.kh video{width:100%;max-width:290px;margin:0 auto;aspect-ratio:9/16;border-radius:18px;display:block;background:#1F5558;object-fit:cover}.kh-txt{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0}.kh-txt .small{margin:0}</style>
+      <style>.kh{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}.kh video{width:100%;max-width:290px;margin:0 auto;aspect-ratio:9/16;border-radius:18px;display:block;background:#1F5558;object-fit:cover}.kh-txt{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0}.kh-txt .small{margin:0}.kh-int{border-left:4px solid var(--ouro);background:var(--v5);border-radius:0 14px 14px 0;padding:16px 18px;display:flex;flex-direction:column;gap:10px}.kh-int p{margin:0}.kh-ass{font-family:var(--display);font-size:18px;font-weight:600}</style>
       <p class="eyebrow">Kitty “habla”</p>
       <div class="card kh">
         <video id="kh-video" src="midia/kitty-habla/2026-12-natal-ano-novo-site.mp4" poster="midia/kitty-habla/2026-12-natal-ano-novo-site.jpg" preload="none" controls playsinline aria-label="Vídeo: a Kitty fala de Natal e Ano Novo, com legendas na tela"></video>
@@ -473,6 +473,14 @@ body::before{background:#1F5558}
           <p>Tá… ela vai HABLAR! Um recado para vocês, humanos, que correm, correm, correm… e nem é atrás de uma bolinha.</p>
           <button class="btn" type="button" onclick="var v=document.getElementById('kh-video');v.scrollIntoView({behavior:'smooth',block:'center'});v.play()">Ouça o que eu estou pensando</button>
           <!--IG:kh-natal-->
+          <div class="kh-int">
+            <p class="eyebrow">A Kathy interpreta</p>
+            <p>A Kitty faz graça da nossa correria, e tem razão. Em dezembro, a gente corre tanto para preparar o encontro que, às vezes, chega a ele sem fôlego para encontrar alguém.</p>
+            <p>Quando ela diz que fica pertinho, sem pressa, me lembra uma ideia bonita do psicanalista Donald Winnicott: a capacidade de estar só nasce da experiência de ter estado na presença de alguém confiável, que não exige nada. Uma presença tranquila, que não cobra conversa nem desempenho, já é cuidado.</p>
+            <p>Neste Natal, experimente ficar ao lado de quem você ama sem olhar o relógio. E, se tiver rabo, abane!</p>
+            <p class="kh-ass">Katheryne Solange Muniz Nazer</p>
+            <p class="small">Winnicott, D. W. (1983). A capacidade para estar só. In <i>O ambiente e os processos de maturação</i>. Porto Alegre: Artes Médicas. (Trabalho original de 1958)</p>
+          </div>
           <p class="small">*Kitty faz parte da KN Casa de Integração® e é cão de Atividade Assistida por Animais (AAA).</p>
         </div>
       </div>
