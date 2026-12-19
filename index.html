@@ -456,6 +456,21 @@ body::before{background:#1F5558}
         </div>
       </div>
     </div>
+    <!-- KITTY HABLA: fala mais recente em cima; as anteriores viram miniaturas em "kh-antes" -->
+    <div class="wrap" id="kitty-habla" style="display:flex;flex-direction:column;gap:14px">
+      <style>.kh{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}.kh video{width:100%;max-width:290px;margin:0 auto;aspect-ratio:9/16;border-radius:18px;display:block;background:#1F5558;object-fit:cover}.kh-txt{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0}.kh-txt .small{margin:0}</style>
+      <p class="eyebrow">Kitty “habla”</p>
+      <div class="card kh">
+        <video id="kh-video" src="midia/kitty-habla/2026-12-natal-ano-novo-site.mp4" poster="midia/kitty-habla/2026-12-natal-ano-novo-site.jpg" preload="none" controls playsinline aria-label="Vídeo: a Kitty fala de Natal e Ano Novo, com legendas na tela"></video>
+        <div class="kh-txt">
+          <h3>A Kitty fala de Natal e Ano Novo</h3>
+          <p>Tá… ela vai HABLAR! Um recado para vocês, humanos, que correm, correm, correm… e nem é atrás de uma bolinha.</p>
+          <button class="btn" type="button" onclick="var v=document.getElementById('kh-video');v.scrollIntoView({behavior:'smooth',block:'center'});v.play()">Ouça o que eu estou pensando</button>
+          <!--IG:kh-natal-->
+          <p class="small">*Kitty faz parte da KN Casa de Integração® e é cão de Atividade Assistida por Animais (AAA).</p>
+        </div>
+      </div>
+    </div>
     <div class="wrap" style="display:flex;flex-direction:column;gap:14px">
       <p class="eyebrow">Quem cuida de você</p>
       <div class="card rt-mini">
