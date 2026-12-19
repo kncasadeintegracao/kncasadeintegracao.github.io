@@ -38,7 +38,8 @@ def scene(d, i, W, H):
         body += tx(e + (14 if not d.get("num") else 22), 330 if st else 84, d.get("fs", (96 if not d.get("lst") else 72) if st else 80))
     elif kind == "art":
         h = 820 if st else 700; top = 330 if st else 140
-        body = bg + f'<div data-art="{d["art"]}" style="position:absolute;left:0;width:{W}px;top:{top}px;height:{760 if st else h}px"></div>' + tx(top + (790 if st else h + 14), 330 if st else 84, d.get("fs", 100 if st else 82))
+        rt = f'<div style="position:absolute;left:260px;top:{top+120}px;width:560px;height:560px;border-radius:50%;overflow:hidden"><div class="ph" data-zoom style="background:url(\'file://{d["photo"]}\') 50% 50%/cover"></div></div>' if d.get("photo") else ""
+        body = bg + rt + f'<div data-art="{d["art"]}" style="position:absolute;left:0;width:{W}px;top:{top}px;height:{760 if st else h}px"></div>' + tx(top + (790 if st else h + 14), 330 if st else 84, d.get("fs", 100 if st else 82))
     elif kind == "story":
         body = bg + f"""<div data-art="strand" style="position:absolute;left:0;top:170px;width:1080px;height:760px;"></div>
         <div style="position:absolute;top:640px;left:140px;right:140px;height:890px;border-radius:400px 400px 40px 40px;overflow:hidden;border:14px solid #FFFDF8;box-shadow:0 30px 70px rgba(78,45,12,.18)"><div class="ph" data-zoom style="background:url('file://{d['photo']}') {d.get('pos','50% 50%')}/cover"></div></div>
@@ -53,7 +54,7 @@ def scene(d, i, W, H):
         return f'<div class="scn" id="s{i}">{body}{foot(p, d.get("page",""))}</div>'
     elif kind == "end":
         body = bg + f"""<div class="txt" style="top:230px;bottom:330px;gap:34px"><img src="{LOGO}" style="width:290px"><div class="t" style="font-size:88px;color:#1F5558">{d['t']}</div>
-        <div style="width:100%;height:540px;border-radius:400px 400px 40px 40px;border:14px solid #FFFDF8;overflow:hidden;position:relative;box-shadow:0 30px 70px rgba(78,45,12,.18)"><div class="ph" data-zoom style="background:url('file://{d['photo']}') 50% 55%/cover"></div></div>
+        <div style="width:{640 if d.get("retrato") else 912}px;height:{660 if d.get("retrato") else 540}px;flex:none;border-radius:400px 400px 40px 40px;border:14px solid #FFFDF8;overflow:hidden;position:relative;box-shadow:0 30px 70px rgba(78,45,12,.18)"><div class="ph" data-zoom style="background:url('file://{d['photo']}') {d.get('pos','50% 55%')}/cover"></div></div>
         <div class="s" style="font-size:36px;color:#3F5F5C">{d.get("s") or "KN Casa de Integração® · Mooca/SP e online"}<br><b style="color:#8A6424">{d.get("cta") or "Para agendar, link na bio"}</b></div></div>"""
         return f'<div class="scn" id="s{i}">{body}{foot(p)}</div>'
     top = f'<div style="position:absolute;top:0;left:0;right:0;height:{y0}px;background:#FFFDF8"></div>' if kind == "photo" else ""

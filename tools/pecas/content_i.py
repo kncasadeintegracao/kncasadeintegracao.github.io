@@ -71,7 +71,7 @@ art("inv_c05", BEGE, "hug", page="5/6", num="4", t="A certeza de que <i>são que
 close("inv_c06", "6/6", "Em janeiro, a gente se encontra", "casa-5.jpg", "Mande para quem tem criança por perto neste Natal.")
 story("inv_story", MIST, "6209510", "Post novo no feed", "O que as crianças <i>guardam do Natal</i>", "Ver o post", pos="60% 45%", fs=84)
 # SEXTA 25/12, 00h10 · Reels especial (pedido da Dra. Katheryne em 19/12)
-NOITE = dict(art="noel", k="Meia-noite e dez", t="Agora é oficial: <i>é Natal!</i>", fs=124)
+NOITE = dict(art="retrato", photo=P + "kathy_capa.jpg", k="Meia-noite e dez", t="Agora é oficial: <i>é Natal!</i>", s="Um beijo da Kathy", fs=118)
 add("noi_reels_capa", "art", ROSE, size="story", **NOITE)
 pieces.append(dict(id="noi_reels", size="story", tpl="reels", pal=SAGE, dur=34, music="music_festa.py", scenes=[dict(size="story", **x) for x in [
  dict(a=0, b=4, tpl="art", pal=ROSE, **NOITE),
@@ -81,7 +81,7 @@ pieces.append(dict(id="noi_reels", size="story", tpl="reels", pal=SAGE, dur=34, 
  dict(a=16, b=22, tpl="art", pal=SAGE, art="pulso", t="De um coração <i>para o outro:</i>", lst=["que bom que você veio", "eu senti a sua falta", "conte comigo"], fs=76),
  dict(a=22, b=26, tpl="photo", pal=ROSE, photo=P + "5859798.jpg", pos="78% 50%", t="Hoje, abrace <i>um pouco mais.</i>", s="E demore um pouco para soltar."),
  dict(a=26, b=30, tpl="art", pal=OCRE, art="people", t="Que essa luz fique acesa <i>o ano inteiro.</i>"),
- dict(a=30, b=34, tpl="end", pal=SAGE, photo=C + "casa-3.jpg", t="Feliz Natal, <i>com afeto!</i>", s="Somos a KN Casa de Integração®<br>Saúde e educação na Mooca/SP e online", cta="Venha conhecer a gente · link na bio")]]))
+ dict(a=30, b=34, tpl="end", pal=SAGE, photo=C + "katheryne-2.jpg", retrato=True, pos="50% 50%", t="Feliz Natal, <i>com afeto!</i>", s="Somos a KN Casa de Integração®<br>Saúde e educação na Mooca/SP e online", cta="Venha conhecer a gente · link na bio")]]))
 # Domingo 20/12: capa e story refeitos no estilo claro
 ph("ant_c01", SAGE, "4609048", page="1/5", pos="50% 55%", k="Festas, saudade e família", t="Para guardar <i>desta semana</i>", s="Três frases para levar às festas.", cta="Arraste →")
 add("ant_story", "story", SAGE, size="story", photo=P + "4609048.jpg", pos="50% 50%", k="Post novo no feed", t="Para guardar <i>desta semana</i>", cta="Ver o post")
