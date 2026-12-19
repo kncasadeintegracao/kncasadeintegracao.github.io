@@ -8,3 +8,4 @@ Fontes do selo: preparar como em `tools/pecas/README.md` e rodar com `KITTY_FONT
 - Foto da Kitty com fundo claro ou iluminado, de frente, com a cabeça no terço de cima; conferir se balão, etiqueta e legenda não cobrem o rosto.
 - Texto escrito ou aprovado pela Dra. Katheryne, até 800 caracteres. Nada vai ao ar sem o "pode publicar".
 - Quadro semanal (pedido da Dra. Katheryne em 19/12/2026): a cada fala mudam o fundo, a temática e a etiqueta de tema (`--tema "Natal e|Ano Novo"`), para a pessoa saber do que a Kitty vai falar. Balão, voz, asterisco e marca d'água são sempre os mesmos.
+- Ritmo pedido pela Dra. Katheryne (19/12/2026): fala mais devagar e pausada; texto de até uns 450 caracteres, para caber em 60 s (limite do story). Usar `--ritmo .86 --pausas .95` e conferir antes com `--so-audio`.

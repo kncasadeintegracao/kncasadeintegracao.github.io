@@ -6,19 +6,19 @@ import argparse, json, math, os, re, subprocess, sys, urllib.request
 AQUI = os.path.dirname(os.path.abspath(__file__)); CACHE = os.environ.get("KITTY_CACHE", os.path.expanduser("~/.cache/kitty_voz"))
 URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 VOZ = dict(travessa=(1.62, 1.20, 1.5, 1.08), doce=(1.48, 1.18, 1.2, .98), adolescente=(1.25, 1.10, 1.35, 1.05))  # tom, timbre, expressividade, ritmo
-FONEMAS = []  # a leitura natural já sai "QUÍ-tchi" e "CÁ-tchi"; alongar a vogal embola os nomes
+FONEMAS = [("ˈeny", "ˈeni"), ("ablˈar", "ablˈaɾ")]  # a leitura natural já sai "QUÍ-tchi" e "CÁ-tchi"; alongar a vogal embola os nomes
 PAUSA = {"/": .35, "//": 1.0, "…": .6, "...": .6}  # segundos
 DIZ = [(r"\bKitty\b", "Quíti"), (r"\bKathy\b", "Cáti"), (r"\bKN\b", "cá êne"), (r"\b[Hh](ablar|ABLAR)\b", "ablar"), (r"®", ""), (r"…", "...")]  # pronúncia definida pela Dra. Kathy
 
-def fala(linhas, voz, saida):
+def fala(linhas, voz, saida, ritmo=1.0, pausas=1.0):
     import numpy as np, pyworld as pw, soundfile as sf
     from kokoro_onnx import Kokoro
     os.makedirs(CACHE, exist_ok=True)
     for f in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
         p = f"{CACHE}/{f}"
         if not os.path.exists(p): urllib.request.urlretrieve(URL + f, p + ".tmp"); os.rename(p + ".tmp", p)
-    k = Kokoro(f"{CACHE}/kokoro-v1.0.onnx", f"{CACHE}/voices-v1.0.bin"); f0m, fm, ex, vel = VOZ[voz]; o = []; tm = []; pos = 0
-    sil = lambda s: np.zeros(int(s*vel*sr))
+    k = Kokoro(f"{CACHE}/kokoro-v1.0.onnx", f"{CACHE}/voices-v1.0.bin"); f0m, fm, ex, vel = VOZ[voz]; vel *= ritmo; o = []; tm = []; pos = 0
+    sil = lambda s: np.zeros(int(s*pausas*vel*sr))
     for linha in linhas:
         partes = [q for q in re.split(r"(//|/|…|\.\.\.)", linha) if q.strip()]; ini = None; sr = 24000
         for q, tx in enumerate(partes):
@@ -63,10 +63,12 @@ def html(linhas, tm, foto, balao, tema=""):
      let q='';if(i>=0&&t<TM[i][1])for(let z=0;z<3;z++){{const u=(t*1.5+z/3)%1,r=40+u*70;for(const g of[-1,1])q+=`<path d="M${{540+g*(250+r)}} ${{1170-r*.75}}Q${{540+g*(262+r*1.35)}} 1170 ${{540+g*(250+r)}} ${{1170+r*.75}}" fill="none" stroke="#FFFDF8" stroke-width="9" stroke-linecap="round" opacity="${{Math.sin(u*Math.PI)*.95}}"/>`}}o.innerHTML=q}}</script>"""
 
 if __name__ == "__main__":
-    A = argparse.ArgumentParser(); A.add_argument("falas"); A.add_argument("--saida", default="Kitty"); A.add_argument("--voz", default="travessa", choices=VOZ); A.add_argument("--foto", default=AQUI + "/kitty_natal.jpg"); A.add_argument("--balao", default="Ouça o que eu|estou pensando…"); A.add_argument("--tema", default="", help="tema do dia na etiqueta, com | para quebrar a linha"); A.add_argument("--so-foto", action="store_true"); a = A.parse_args()
+    A = argparse.ArgumentParser(); A.add_argument("falas"); A.add_argument("--saida", default="Kitty"); A.add_argument("--voz", default="travessa", choices=VOZ); A.add_argument("--foto", default=AQUI + "/kitty_natal.jpg"); A.add_argument("--balao", default="Ouça o que eu|estou pensando…"); A.add_argument("--tema", default="", help="tema do dia na etiqueta, com | para quebrar a linha"); A.add_argument("--ritmo", type=float, default=1.0); A.add_argument("--pausas", type=float, default=1.0, help="multiplica todas as pausas"); A.add_argument("--so-audio", action="store_true"); A.add_argument("--so-foto", action="store_true"); a = A.parse_args()
+    linhas = [l.strip() for l in open(a.falas, encoding="utf-8") if l.strip()]; tm = [] if a.so_foto else fala(linhas, a.voz, a.saida, a.ritmo, a.pausas); linhas = [re.sub(r"\s+", " ", l.replace("/", " ")).strip() for l in linhas];
+    if a.so_audio: print("ok", round(tm[-1][1], 1), "s"); sys.exit()
     from playwright.sync_api import sync_playwright
     from PIL import Image
-    linhas = [l.strip() for l in open(a.falas, encoding="utf-8") if l.strip()]; tm = [] if a.so_foto else fala(linhas, a.voz, a.saida); linhas = [re.sub(r"\s+", " ", l.replace("/", " ")).strip() for l in linhas]; pag = os.path.abspath(a.saida + ".html"); open(pag, "w", encoding="utf-8").write(html(linhas, tm, os.path.abspath(a.foto), a.balao, a.tema))
+    pag = os.path.abspath(a.saida + ".html"); open(pag, "w", encoding="utf-8").write(html(linhas, tm, os.path.abspath(a.foto), a.balao, a.tema))
     with sync_playwright() as pw:
         b = pw.chromium.launch(args=["--allow-file-access-from-files"]); g = b.new_page(viewport=dict(width=1080, height=1920)); g.goto("file://" + pag); g.evaluate("document.fonts.ready"); g.wait_for_timeout(500)
         g.evaluate("render(-1)"); g.screenshot(path=a.saida + ".png"); i = Image.open(a.saida + ".png").convert("RGB"); Image.frombytes("RGB", i.size, i.tobytes()).save(a.saida + ".jpg", quality=95); os.remove(a.saida + ".png")
