@@ -1,0 +1,17 @@
+import numpy as np
+from PIL import Image,ImageFilter
+from playwright.sync_api import sync_playwright
+W,H=1079,1440
+r=Image.open('/home/claude/kncasadeintegracao.github.io/tools/kitty/skins/recortes/perfil_feliz.webp');a=np.asarray(r.getchannel('A'),float);a=np.clip((a-90)/130,0,1)
+yy,xx=np.mgrid[0:a.shape[0],0:a.shape[1]];a[(xx>815)&(yy>600)]=0;a[(yy>640)&(xx>700+ (1080-yy)*.27)]=0
+r.putalpha(Image.fromarray((a*255).astype('uint8')).filter(ImageFilter.GaussianBlur(1)));S=int(1080*1.3);r=r.resize((S,S),Image.LANCZOS)
+bg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E6"/><stop offset=".35" stop-color="#CDE9EA"/><stop offset="1" stop-color="#EAF6F3"/></linearGradient><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FB6B8"/><stop offset="1" stop-color="#A9DAD8"/></linearGradient><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8E6C2"/><stop offset="1" stop-color="#EBCB97"/></linearGradient></defs><rect width="{W}" height="{H}" fill="url(#s)"/>
+<g filter="blur(1px)"><circle cx="930" cy="215" r="150" fill="#FFE9B0" opacity=".5"/><circle cx="930" cy="215" r="92" fill="#F3CF78"/><g fill="#FFFDF8"><path d="M120 430a46 46 0 0 1 88-20a38 38 0 0 1 70 22a30 30 0 0 1-4 58H120a30 30 0 0 1 0-60Z"/><path d="M760 400a34 34 0 0 1 66-14a30 30 0 0 1 52 18a22 22 0 0 1-2 42H760a23 23 0 0 1 0-46Z" opacity=".85"/></g>
+<rect y="640" width="{W}" height="300" fill="url(#m)"/><path d="M0 700q60-18 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0" stroke="#E6F6F4" stroke-width="7" fill="none"/><path d="M-40 780q60-18 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0" stroke="#E6F6F4" stroke-width="7" fill="none" opacity=".8"/>
+<path d="M0 880Q260 830 540 875T1079 850V1440H0Z" fill="#FFFDF8"/><path d="M0 902Q260 852 540 897T1079 872V1440H0Z" fill="url(#a)"/></g>
+<g transform="translate(150 1010) rotate(-14)"><rect x="-7" y="-330" width="14" height="420" rx="7" fill="#A87A4C"/><path d="M-190 -290Q0 -520 190 -290Z" fill="#C0756A"/><path d="M-118 -290Q-70 -455 0 -405V-290ZM118 -290Q70 -455 0 -405Z" fill="#FFF6E6" opacity="0"/><path d="M-112 -290Q-84 -396 0 -405Q-44 -370 -40 -290ZM112 -290Q84 -396 0 -405Q44 -370 40 -290Z" fill="#FFFDF8"/></g>
+<g transform="translate(985 1010)"><circle r="78" fill="#FFFDF8"/><path d="M0 0L0 -78A78 78 0 0 1 67.5 -39Z" fill="#C0756A"/><path d="M0 0L67.5 39A78 78 0 0 1 0 78Z" fill="#D9B86E"/><path d="M0 0L-67.5 39A78 78 0 0 1 -67.5 -39Z" fill="#518E91"/><circle r="13" fill="#FFFDF8"/></g>
+<g fill="none" stroke="#C99F62" stroke-width="5" opacity=".5"><path d="M60 1250q40-14 80 0M880 1180q40-14 80 0M300 1330q40-14 80 0"/></g><path transform="translate(905 1290) scale(3.2)" d="M0 -18L5 -5L18 -5L8 4L12 17L0 9L-12 17L-8 4L-18 -5L-5 -5Z" fill="#D68C80"/></svg>'''
+with sync_playwright() as p:
+    g=p.chromium.launch().new_page(viewport=dict(width=W,height=H));g.set_content('<style>*{margin:0}</style>'+bg);g.screenshot(path='bgf.png')
+o=Image.open('bgf.png').convert('RGBA');sh=Image.new('RGBA',(W,H),(0,0,0,0));al=r.getchannel('A').point(lambda v:int(v*.28));t=Image.new('RGBA',r.size,(60,40,20,255));t.putalpha(al);sh.alpha_composite(t.crop((110,0,110+W,S-0)) if S<=H else t,(0,H-S) if S<=H else (0,0));o.alpha_composite(sh.filter(ImageFilter.GaussianBlur(26)));o.alpha_composite(r.crop((110,0,110+W,S)),(0,H-S));o.convert('RGB').save('kitty_ferias.jpg',quality=95)
