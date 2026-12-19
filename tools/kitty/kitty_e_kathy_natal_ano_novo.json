@@ -1,0 +1,48 @@
+{
+ "capa": {
+  "selo": "Kathy interpreta",
+  "titulo": "O que a Kitty<br>quis dizer",
+  "corpo": 104,
+  "frase": "Natal e Ano Novo:<br>uma habla, a outra interpreta."
+ },
+ "telas": [
+  {
+   "kitty": "Vocês correm, correm, correm… e nem é atrás de bolinha! AFF…",
+   "foto": "seria3.webp",
+   "largura": 700,
+   "baixo": -110,
+   "tam": 82
+  },
+  {
+   "kathy": "Ela tem razão. A gente corre tanto em dezembro que, quando chega, ainda não chegou."
+  },
+  {
+   "kitty": "Eu fico pertinho, sem pressa, quietinha… QUASE!",
+   "foto": "sorriso_ano.webp",
+   "largura": 600,
+   "baixo": -60,
+   "tam": 84
+  },
+  {
+   "kathy": "Quietinha? Nunca! Ela traz a bolinha, dá uma pulada e pede barriga. É o jeito dela de dizer: eu gosto de estar com você."
+  },
+  {
+   "kitty": "Neste Natal, além de presente… dá PRESENÇA!",
+   "foto": "natal.webp",
+   "largura": 1080,
+   "baixo": -463,
+   "tam": 84
+  },
+  {
+   "kathy": "Winnicott levava a brincadeira a sério: é brincando que a gente cria e se sente vivo. Então deixe a casa um pouquinho bagunçada e entre na brincadeira.",
+   "tam": 56,
+   "foto": 280
+  }
+ ],
+ "final": {
+  "frase": "Menos pressa, mais encontro.<br>E, se tiver rabo, ABANE!",
+  "beijo": "Com carinho, Kathy (e Kitty)",
+  "pergunta": "Quem é o bagunceiro da sua casa? Marque aqui.",
+  "fonte": "Winnicott, D. W. O brincar e a realidade (1971)."
+ }
+}

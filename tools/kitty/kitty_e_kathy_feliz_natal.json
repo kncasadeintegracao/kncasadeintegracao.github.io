@@ -1,0 +1,37 @@
+{
+ "capa": {
+  "selo": "Kitty &amp; Kathy",
+  "titulo": "Feliz Natal!",
+  "corpo": 124,
+  "frase": "Uma habla, a outra interpreta.<br>E as duas abraçam você."
+ },
+ "telas": [
+  {
+   "kitty": "Eu me comportei MUITO bem na ceia… QUASE! AFF…",
+   "foto": "linguaM3.webp",
+   "largura": 640,
+   "baixo": -105,
+   "gorro": "width:340px;left:140px;top:-58px;transform:rotate(1deg)"
+  },
+  {
+   "kathy": "Ela comeu um petisco, dois guardanapos e o coração de todo mundo.",
+   "foto": 330
+  },
+  {
+   "kitty": "Humano bom é humano sentado no chão. DEMOROU…",
+   "foto": "risada3.webp",
+   "largura": 800,
+   "baixo": -120
+  },
+  {
+   "kathy": "É brincando que a gente encontra o outro de verdade, dizia Winnicott. A Kitty já sabia, e sem ler o livro.",
+   "foto": 300
+  }
+ ],
+ "final": {
+  "frase": "Que hoje tenha bagunça, colo<br>e gente querida por perto.",
+  "beijo": "Um beijo da Kitty e da Kathy",
+  "pergunta": "Quem fez bagunça na sua ceia? Conte aqui.",
+  "fonte": "Winnicott, D. W. O brincar e a realidade (1971)."
+ }
+}
