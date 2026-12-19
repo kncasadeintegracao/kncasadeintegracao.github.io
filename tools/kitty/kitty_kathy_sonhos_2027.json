@@ -1,7 +1,23 @@
-{"video":"midia/kitty-habla/2026-12-31-sonhos.mp4","capa":"midia/kitty-habla/2026-12-31-sonhos-capa.jpg",
-"telas":[
-{"em":40.3,"dura":6.5,"texto":"As metas da Kitty duram uns três segundos. As nossas, às vezes, chegam até fevereiro."},
-{"em":53.2,"dura":8,"texto":"Freud chamou de <i>ideal do eu</i> a imagem de quem a gente gostaria de ser. Quando ela fica alta demais, o sonho vira cobrança.","tam":62},
-{"em":75.75,"dura":7.5,"texto":"Ela pula, leva bronca, deita, rola… e volta com a mesma alegria. Errar sem drama e tentar de novo com carinho.","tam":62},
-{"em":null,"dura":7.5,"texto":"Qual é o seu sonho que cabe na pata?<br>Conte aqui.","fonte":"*Kitty faz parte da KN Casa de Integração® e é cão de Atividade Assistida por Animais (AAA).<br>Freud, S. Introdução ao narcisismo (1914)."}],
-"stories":[[0,1],[2,5],[6,7]]}
+{
+ "video": "/tmp/claude-0/ki/kitty4.mp4",
+ "capa": "midia/kitty-habla/2026-12-31-sonhos-capa.jpg",
+ "telas": [
+  {
+   "em": 45.84,
+   "dura": 11,
+   "rotulo": "KATHY INTERPRETA",
+   "texto": "Meu plano? Trocar a lista enorme por um sonho que cabe na pata. Freud chamou de <i>ideal do eu</i> a imagem de quem a gente gostaria de ser. Quando ela fica alta demais, vira cobrança.",
+   "tam": 64
+  }
+ ],
+ "stories": [
+  [
+   0,
+   1
+  ],
+  [
+   2,
+   2
+  ]
+ ]
+}

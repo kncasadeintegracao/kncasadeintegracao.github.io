@@ -20,7 +20,11 @@ Ordem fixa: 1) a Kitty habla; 2) a Kathy interpreta, sempre depois, a partir de 
 
 ## NO INSTAGRAM: UMA ÚNICA POSTAGEM (Dra. Katheryne, 19/12/2026; vale para toda fala da Kitty e substitui a regra antiga de dois posts)
 A Kitty habla e a Kathy interpreta SEMPRE no mesmo post, nunca em dois. Dois formatos:
-1) Reels (o semanal): o vídeo da Kitty com telas rosas da Kathy no meio, logo depois de cada "QUASE!"/"AFF…", e uma tela final com a pergunta. `kitty_kathy_reels.py` + json como `kitty_kathy_sonhos_2027.json`; gera Reels, capa com a etiqueta "A Kathy interpreta" e stories de até 60 s. Cortar sempre numa pausa da voz; 6,5 a 8 s por tela; texto curto.
+1) Reels (o semanal): a Kitty fala de uma vez, sem ser picotada; a Kathy entra UMA vez só, no meio, quando a Kitty a chama ("E o plano da minha mãe? Fala, mãe!"), por uns 11 s; depois a Kitty volta e fecha. `kitty_kathy_reels.py` + json como `kitty_kathy_sonhos_2027.json`.
+   HISTÓRIA COMPLETA, sempre nesta ordem (correção da Dra. Katheryne, 19/12/2026): abertura fixa; o problema dos humanos; o plano da Kitty (com os QUASE/AFF); o da mãe dela (tela da Kathy); o de vocês (pergunta para quem assiste); fecho fixo. Nunca deixar uma pergunta da história sem resposta.
+   ASSINATURA, SEMPRE A MESMA E SEMPRE POR ÚLTIMO: "Au, au, au! / Pateado: Kitty!", com o balão virando "Pateado: Kitty" e a patinha (ver monta_sonhos.py). Nada entra depois da assinatura.
+   Pausas de .4 a .75 s; mais do que isso soa entrecortado.
+   ANTES DE MANDAR: reler este arquivo e conferir história, assinatura, pausas e postagem única, para ela não ter de pedir de novo.
 2) Carrossel misto (datas especiais): `kitty_e_kathy.py`, descrito no fim deste arquivo.
 A legenda leva a fala da Kitty e, abaixo, "KATHY INTERPRETA" com o texto completo. No site, continuam os dois cartões (Kitty e Kathy), que trocam juntos e apontam para o mesmo post (os dois com o mesmo marcador IG). Só o vídeo de 19/12 ficou em dois posts, porque já estava no ar.
 
