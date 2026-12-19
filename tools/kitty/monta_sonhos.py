@@ -2,7 +2,7 @@ import sys,os,json,subprocess
 sys.path.insert(0,'/home/claude/kncasadeintegracao.github.io/tools/kitty');os.environ['KITTY_FONTES']='/tmp/claude-0/kn_work/fonts';sys.dont_write_bytecode=True
 import kitty
 from playwright.sync_api import sync_playwright
-tm,leg=json.load(open('sonhos.json'));dur=tm[-1][1]+.9;open('sonhos.html','w').write(kitty.html(leg,tm,kitty.AQUI+'/skins/kitty_ano_novo.jpg','Ouça o que eu|estou pensando…','Sonhos|para 2027'))
+tm,leg=json.load(open('sonhos.json'));dur=tm[-1][1]+.9;open('sonhos.html','w').write(kitty.html(leg,tm,kitty.AQUI+'/skins/kitty_sonhos_2027.jpg','Ouça o que eu|estou pensando…','Sonhos|para 2027'))
 W=int(sys.argv[1]);K=int(sys.argv[2]);N=int(dur*30);a,b=N*W//K,N*(W+1)//K
 with sync_playwright() as pw:
     g=pw.chromium.launch(args=['--allow-file-access-from-files']).new_page(viewport=dict(width=1080,height=1920));g.goto('file://'+os.path.abspath('sonhos.html'));g.evaluate('document.fonts.ready');g.wait_for_timeout(500)

@@ -49,3 +49,10 @@ Toda semana tem um Reels da Kitty falando, além do Reels da Dra. Katheryne (qua
 - Voz: sempre a voz A. Receita: `voz_base.py` + `voz_sonhos_2027.py` (frases novas, cada uma transcrita e regravada até sair clara; as frases fixas saem prontas de `frases_prontas.flac` e `frases_prontas.json`, que são o `v1_b.wav` e o `v1.json` dos roteiros) e `monta_sonhos.py` / `sonhos.sh` (vídeo). Modelos para baixar: ver o começo de `voz_menina.py`.
 - Publicação: Reels + o mesmo vídeo nos stories, em partes de até 60 s cortadas numa pausa + campo Kitty "habla" no Início do site (a fala nova vai para cima e a anterior vira miniatura). Modelo: posts/2026-12-19-1715-*.
 - Horário: sábado, 10h30 (proposto à Dra. Katheryne; seguir o que ela decidir). Exceção: na semana de 28/12 a 3/1, a fala é "Sonhos para 2027", na quinta, 31/12, às 12h30, no lugar do carrossel das 12h30; não criar outra fala nem outra peça nesse horário.
+
+## INÍCIO DO SITE: sempre dois cartões novos por semana (cobrança da Dra. Katheryne em 19/12/2026; prevalece sobre qualquer instrução de manter texto antigo em destaque)
+1. "Reflexão da semana" (troca na quarta, com o index_novo). 2. "Texto autoral da semana" (o de sexta). Nenhum texto fica preso no Início: ao entrar o novo, o anterior vai para "Reflexões anteriores", em ordem de data. "Pausa para a esperança" já foi para lá.
+Como fazer no index_novo: o cartão do texto autoral novo entra com ` hidden data-agendado="texto-XXX"` (o mesmo marcador do artigo; a ação "revelar" de sexta mostra os dois), e logo depois dele vem o cartão da semana anterior com a classe `rf-velho`, que some sozinho quando o novo aparece. Conferir no navegador os três momentos: agora, quarta e sexta.
+
+## KITTY: "A KATHY INTERPRETA" (pedido da Dra. Katheryne em 19/12/2026)
+Toda fala da Kitty leva, na legenda do Instagram e no campo Kitty "habla" do site (embaixo do vídeo), a parte "A KATHY INTERPRETA": a leitura da Dra. Katheryne sobre o que a Kitty disse, na voz dela, curta, com um conceito da psicologia ou da psicanálise em linguagem simples e a fonte citada.
