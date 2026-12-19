@@ -34,3 +34,9 @@ Da quarta, 16/12, até a semana de 4 a 10/1/2027: tom de esperança, alegria e e
 Nada de foco em dor, conflito ou defesa; quando houver frase sobre procurar ajuda, ela fica leve.
 Temas propostos: 21–27/12 "Natal e presença: os encontros que aquecem"; 28/12–3/1 "Ano novo com sonhos possíveis"; 4–10/1 "Começar o ano cuidando de si".
 Reels sempre com trilha de uso livre embutida (a de 16/12 foi composta pelo Claude: `music.py`, piano suave).
+
+## Estilo claro e arte animada (pedido da Dra. Katheryne em 19/12/2026; vale daqui para a frente)
+Fotos de banco só com luz do dia e fundo claro, SEM filtro ou degradê escuro por cima. Mais ilustrações próprias, em movimento, na paleta da KN; stories também animados.
+Modelo atual: `render_i.py` (modelos photo, art, story, closing, end), `arte.js` (ilustrações: tree, cups, houses, table, letter, people, basket, music, lights, toast, gift, hammock, toys, hug, noel, luz, pulso), `content_i.py` (semana 21 a 27/12) e `assemble_i.py` (quadro).
+`FRAME=1 OUTDIR=prev python3 render_i.py` gera só quadros de conferência. Não usar mais os modelos fullphoto, closing e anim_reels do `render.py`, que escurecem a imagem.
+Trilhas: `music.py` (piano suave) e `music_festa.py` (sinos e palmas, animada).

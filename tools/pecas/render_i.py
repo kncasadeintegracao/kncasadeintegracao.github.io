@@ -54,7 +54,7 @@ def scene(d, i, W, H):
     elif kind == "end":
         body = bg + f"""<div class="txt" style="top:230px;bottom:330px;gap:34px"><img src="{LOGO}" style="width:290px"><div class="t" style="font-size:88px;color:#1F5558">{d['t']}</div>
         <div style="width:100%;height:540px;border-radius:400px 400px 40px 40px;border:14px solid #FFFDF8;overflow:hidden;position:relative;box-shadow:0 30px 70px rgba(78,45,12,.18)"><div class="ph" data-zoom style="background:url('file://{d['photo']}') 50% 55%/cover"></div></div>
-        <div class="s" style="font-size:36px;color:#3F5F5C">KN Casa de Integração® · Mooca/SP e online<br><b style="color:#8A6424">Para agendar, link na bio</b></div></div>"""
+        <div class="s" style="font-size:36px;color:#3F5F5C">{d.get("s") or "KN Casa de Integração® · Mooca/SP e online"}<br><b style="color:#8A6424">{d.get("cta") or "Para agendar, link na bio"}</b></div></div>"""
         return f'<div class="scn" id="s{i}">{body}{foot(p)}</div>'
     top = f'<div style="position:absolute;top:0;left:0;right:0;height:{y0}px;background:#FFFDF8"></div>' if kind == "photo" else ""
     cr = f'<div style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:16px;opacity:.65;color:{p["fg"]}">{CR}</div>' if st and not d.get("inreel") else ""
@@ -84,7 +84,7 @@ if __name__ == "__main__":
             else:
                 n = int(d["dur"] * 30); au = []
                 if d.get("music"):
-                    subprocess.run([sys.executable, os.path.dirname(os.path.abspath(__file__)) + "/music.py", f"{S}/{d['id']}.wav", str(d["dur"])], check=True); au = ["-i", f"{S}/{d['id']}.wav", "-c:a", "aac", "-b:a", "160k", "-shortest"]
+                    subprocess.run([sys.executable, os.path.dirname(os.path.abspath(__file__)) + "/" + (d["music"] if isinstance(d["music"], str) else "music.py"), f"{S}/{d['id']}.wav", str(d["dur"])], check=True); au = ["-i", f"{S}/{d['id']}.wav", "-c:a", "aac", "-b:a", "160k", "-shortest"]
                 pr = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", "30", "-i", "-", *au, "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-movflags", "+faststart", f"{OUT}/{d['id']}.mp4"], stdin=subprocess.PIPE)
                 for i in range(n): pg.evaluate(f"render({i/30})"); pr.stdin.write(pg.screenshot(type="jpeg", quality=93))
                 pr.stdin.close(); assert pr.wait() == 0

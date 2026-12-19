@@ -78,6 +78,20 @@ music(t){let s=halo(540,400,330,t)+sh(540,702,280);const k=1+.012*S(t*9);
  const n=(x,y,c,r,o,two)=>g(x,y,1.5,r,two?`<ellipse cx="-16" cy="20" rx="12" ry="9" fill="${c}" transform="rotate(-20 -16 20)"/><ellipse cx="24" cy="14" rx="12" ry="9" fill="${c}" transform="rotate(-20 24 14)"/>`+li('M-5 18V-26L35 -32V12',c,6)+li('M-5 -22L35 -28',c,10):`<ellipse cx="0" cy="20" rx="13" ry="10" fill="${c}" transform="rotate(-20 0 20)"/>`+li('M12 17V-30Q30 -18 24 0',c,6),`opacity="${o}"`);
  for(let i=0;i<7;i++){const u=(t*.2+i/7)%1,d=i%2?1:-1;s+=n(540+d*(90+u*270)+20*S(u*9+i),350-u*270+(i%3)*24,[R,O,V,T][i%4],14*S(t*2+i),cl(S(u*PI)*1.6),i%2)}return s},
 lights(t){return halo(540,380,360,t)+bulbs(t,10,60,8,1)+bulbs(t,220,70,9,3)+bulbs(t,440,60,8,5)+dust(t,14,2)},
+noel(t){let s='';for(let k=0;k<5;k++){const u=(t*.5+k/5)%1,x=[170,900,250,830,540][k],y=[170,150,560,540,60][k];for(let i=0;i<14;i++){const a=i*PI/7+k,r=20+120*ez(u);s+=i%2?ci(x+r*C(a),y+r*S(a),6*(1-u)+2,[O,R,V,K][k%4],`opacity="${1-u}"`):spark(x+r*C(a),y+r*S(a),1.6*(1-u)+.6,O,1-u)}}
+ s+=halo(540,390,320,t);const sw=2.5*S(t*8)*Math.exp(-((t-.6)%2)*1.6);s+=`<g transform="rotate(${sw} 540 120)">`+ci(540,390,262,T)+ci(540,390,236,O)+ci(540,390,222,W);
+ for(let i=0;i<12;i++){const a=i*PI/6;s+=i%3?ci(540+186*C(a),390+186*S(a),8,V):heart(540+184*C(a),390+184*S(a),2.6+.3*S(t*4+i),R)}
+ s+=li(`M540 390L${540+104*S(5*PI/180)} ${390-104*C(5*PI/180)}`,T,18)+li(`M540 390L${540+156*S(60*PI/180)} ${390-156*C(60*PI/180)}`,T,11)+ci(540,390,17,R);
+ s+=pa('M540 124Q430 40 386 92Q372 148 540 130Z',V)+pa('M540 124Q650 40 694 92Q708 148 540 130Z',V)+pa('M540 124Q470 30 440 44Q440 110 540 130Z',T)+pa('M540 124Q610 30 640 44Q640 110 540 130Z',T)+[[518,122],[562,122],[540,146]].map(([x,y])=>ci(x,y,17,R)+ci(x-5,y-5,4,W)).join('');
+ return s+'</g>'+dust(t,14,5)},
+luz(t){const q=.5+.5*S(t*3.1);let s='';for(let k=4;k>0;k--)s+=ci(540,430,80+k*72+14*S(t*2.2-k*.6),O,`opacity="${.08+.05*q}"`);for(let i=0;i<16;i++){const a=i*PI/8+t*.18,r=330+16*S(t*3+i);s+=li(`M${540+r*C(a)} ${400+r*S(a)}L${540+(r+34)*C(a)} ${400+(r+34)*S(a)}`,i%2?O:K,9)}
+ for(let i=0;i<9;i++){const u=(t*.25+i/9)%1,a=-PI/2+(i%5-2)*.5;s+=heart(540+(80+u*330)*C(a),480+(60+u*330)*S(a),1.5+(i%3)*.5,[R,O,K][i%3],10*S(t+i),S(u*PI))}
+ s+=sh(540,724,190)+person(540,722,600,{c:T,s:'#D9A27A',hc:'#4E2D0C',hair:'long',l:1,r:1.2*S(t*1.4)})+ci(540,496,66+16*q,W,'opacity=".35"')+ci(540,496,48+10*q,O,'opacity=".75"')+heart(540,500,3.6+.5*q,W);return s},
+pulso(t){let s=halo(540,380,350,t);const u=(t%2)/2,bt=p=>1+.16*Math.exp(-(((t+p)%1)*7));
+ let d='';for(let x=270;x<=810;x+=6){const w=S((x-270)/540*PI),c=270+540*u,e=Math.exp(-Math.pow((x-c)/60,2));d+=(x>270?'L':'M')+x+' '+(400+12*w*S(x/26-t*5)-120*e*w*S((x-c)/13)).toFixed(1)}s+=li(d,O,12)+li(d,W,4,'opacity=".7"');
+ s+=ci(230,400,150*bt(0),R,'opacity=".13"')+ci(850,400,150*bt(.5),V,'opacity=".15"')+heart(230,408,9*bt(0),R)+heart(850,408,9*bt(.5),V);
+ for(const x of[230,850])s+=ci(x-34,388,7,W)+ci(x+34,388,7,W)+li(`M${x-22} 412Q${x} 434 ${x+22} 412`,W,7);
+ for(let i=0;i<6;i++){const v=(t*.35+i/6)%1,r=i%2;s+=heart(r?270+540*v:810-540*v,400-190*S(v*PI)*(i%3?1:-.9),2.2,[R,V,O][i%3],12*S(t*2+i),S(v*PI))}return s},
 strand(t){return bulbs(t,10,60,8,1)},
 toast(t){const c=((t%3)/3),hit=Math.pow(S(cl(c*2)*PI),2),a=15+7*hit,dx=24*(1-hit);let s=halo(540,380,340,t);
  const gl=(d,col)=>g(540+d*(192+dx),520,1.12,d*-a,pa('M-72 -300H72Q84 -150 0 -130Q-84 -150 -72 -300Z',W,`opacity=".92" stroke="${T}" stroke-width="6" stroke-linejoin="round"`)+pa(`M-74 ${-236+5*S(t*4)*d}Q0 ${-226-5*S(t*4)*d} 74 ${-236-5*S(t*4)*d}Q74 -154 0 -137Q-74 -154 -74 -236Z`,col)+[0,1,2,3].map(i=>{const u=(t*.6+i/4)%1;return ci(-30+i*20,-150-u*74,5,W,`opacity="${.8*S(u*PI)}"`)}).join('')+li('M0 -130V20',T,9)+`<ellipse cx="0" cy="26" rx="60" ry="12" fill="${T}"/>`);
