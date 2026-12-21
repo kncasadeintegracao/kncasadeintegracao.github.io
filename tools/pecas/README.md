@@ -61,3 +61,11 @@ PEÇA INTEIRA OU NADA (cobrança da Dra. Katheryne em 19/12/2026): vídeo, legen
 Visual no site (pedido dela em 19/12/2026): dois cartões dependentes, na mesma conversa: o da Kitty (claro) e, ligado a ele por patinha + coração (`ki-liga`), o da Kathy (`ki`, rosado, com a foto dela, uma frase da Kitty em destaque e "Com carinho, Kathy"). O texto é psicológico, amoroso, fofinho e autoral. A cada fala nova, os dois cartões trocam juntos.
 
 CORES DO SITE (aprovadas em 19/12/2026): bloco `<style id="tons-vibrantes">` antes do </body>; manter em todo index novo.
+
+## VISUAL VIBRANTE (pedido e aprovado pela Dra. Katheryne em 21/12/2026; vale daqui para a frente, no lugar dos fundos verde-água claros)
+Ela achou as peças monocromáticas ("quase o mesmo tom de verdinho"). Modelo: `vibrante/vivo.py` (cores no topo do arquivo; recortes de fotos na mesma pasta).
+- Base: petróleo, turquesa, bege e marrom da KN. Alternar com amarelo-sol, coral, laranja, framboesa e rosa. Duas capas seguidas na grade nunca com a mesma cor principal.
+- Variar a montagem: foto inteira, recorte com contorno sobre cor, desenho próprio, frase em balões. Título grande em Fraunces 900 + itálico 600.
+- Fotos de bancos gratuitos já com cor viva e alegria, sem filtro escuro. Desenhos próprios ricos e em movimento.
+- Selo do nome sempre no topo; nas capas de Reels ele fica em y=276, para aparecer na grade (recorte 3:4). Conferir a grade inteira antes de mostrar.
+- Kitty mantém o visual próprio dela.
