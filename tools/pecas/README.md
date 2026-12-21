@@ -69,3 +69,4 @@ Ela achou as peças monocromáticas ("quase o mesmo tom de verdinho"). Modelo: `
 - Fotos de bancos gratuitos já com cor viva e alegria, sem filtro escuro. Desenhos próprios ricos e em movimento.
 - Selo do nome sempre no topo; nas capas de Reels ele fica em y=276, para aparecer na grade (recorte 3:4). Conferir a grade inteira antes de mostrar.
 - Kitty mantém o visual próprio dela.
+- `vibrante/semana.py`: semana inteira (cartões, Reels, stories) com `arte_v.js` (os desenhos de arte.js em cores vivas). Em $KN_WORK: `arte_v.js`, fontes (mais @fontsource/fraunces@5.2.9 e baloo-2) e fotos com os recortes `_cut.png` (feitos com `cut.py`, rembg). `FRAME=1` gera só quadros. A semana de 23 a 27/12 nesse visual espera o "pode publicar" dela; quadro: artefato "Cores novas da KN".
