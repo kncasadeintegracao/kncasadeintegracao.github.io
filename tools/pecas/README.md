@@ -35,7 +35,7 @@ Nada de foco em dor, conflito ou defesa; quando houver frase sobre procurar ajud
 Temas propostos: 21–27/12 "Natal e presença: os encontros que aquecem"; 28/12–3/1 "Ano novo com sonhos possíveis"; 4–10/1 "Começar o ano cuidando de si".
 Reels sempre com trilha de uso livre embutida (a de 16/12 foi composta pelo Claude: `music.py`, piano suave).
 
-## Estilo claro e arte animada (pedido da Dra. Katheryne em 19/12/2026; vale daqui para a frente)
+## Estilo claro e arte animada (19/12/2026; nas cores e nos modelos, SUBSTITUÍDO pelo VISUAL VIBRANTE, no fim deste arquivo)
 Fotos de banco só com luz do dia e fundo claro, SEM filtro ou degradê escuro por cima. Mais ilustrações próprias, em movimento, na paleta da KN; stories também animados.
 Modelo atual: `render_i.py` (modelos photo, art, story, closing, end), `arte.js` (ilustrações: tree, cups, houses, table, letter, people, basket, music, lights, toast, gift, hammock, toys, hug, noel, luz, pulso), `content_i.py` (semana 21 a 27/12) e `assemble_i.py` (quadro).
 `FRAME=1 OUTDIR=prev python3 render_i.py` gera só quadros de conferência. Não usar mais os modelos fullphoto, closing e anim_reels do `render.py`, que escurecem a imagem.
@@ -69,4 +69,4 @@ Ela achou as peças monocromáticas ("quase o mesmo tom de verdinho"). Modelo: `
 - Fotos de bancos gratuitos já com cor viva e alegria, sem filtro escuro. Desenhos próprios ricos e em movimento.
 - Selo do nome sempre no topo; nas capas de Reels ele fica em y=276, para aparecer na grade (recorte 3:4). Conferir a grade inteira antes de mostrar.
 - Kitty mantém o visual próprio dela.
-- `vibrante/semana.py`: semana inteira (cartões, Reels, stories) com `arte_v.js` (os desenhos de arte.js em cores vivas). Em $KN_WORK: `arte_v.js`, fontes (mais @fontsource/fraunces@5.2.9 e baloo-2) e fotos com os recortes `_cut.png` (feitos com `cut.py`, rembg). `FRAME=1` gera só quadros. A semana de 23 a 27/12 nesse visual espera o "pode publicar" dela; quadro: artefato "Cores novas da KN".
+- `vibrante/semana.py`: semana inteira (cartões, Reels, stories) com `arte_v.js` (os desenhos de arte.js em cores vivas). Em $KN_WORK: `arte_v.js`, fontes (mais @fontsource/fraunces@5.2.9 e baloo-2) e fotos com os recortes `_cut.png` (feitos com `cut.py`, rembg). `FRAME=1` gera só quadros. A semana de 21 a 27/12 nesse visual foi aprovada por ela em 21/12; quadro de referência: artefato "Cores novas da KN".
