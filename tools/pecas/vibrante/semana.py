@@ -71,7 +71,7 @@ Q.append(dict(id="noi_reels",H=1920,dur=34,mus="music_festa.py",sc=[dict(a=0,cap
  dict(a=16,tp="arte",nm="pulso",cor=(BE,CR,PT,CR),raio="#B53A62",t="De um coração <i>para o outro:</i>",lst=["que bom que você veio","eu senti a sua falta","conte comigo"]),
  dict(a=22,tp="foto",f="4473314",pos="50% 40%",cor=(SOL,SOL,SOL,MA),fio=CO,t="Hoje, abrace <i>um pouco mais.</i>",s="E demore um pouco para soltar."),
  dict(a=26,tp="arte",nm="people",cor=(TQ,CR,CO,CR),raio="#35B3B1",t="Que essa luz fique acesa <i>o ano inteiro.</i>"),
- dict(a=30,**fim(BE,CO,"katheryne-2.jpg","Feliz Natal, <i>com afeto!</i>","Somos a KN Casa de Integração®<br>Saúde e educação na Mooca/SP e online","Venha conhecer a gente · link na bio",True))]))
+ dict(a=30,**fim(BE,CO,"katheryne.jpg","Feliz Natal, <i>com afeto!</i>","Somos a KN Casa de Integração®<br>Saúde e educação na Mooca/SP e online","Venha conhecer a gente · link na bio",True))]))
 Q.append(dict(id="sex_story",H=1920,dur=6,sc=[dict(tp="arte",nm="tree",cor=(CO,CR,PT,CR),raio="#F0693F",t="Feliz <i>Natal!</i>",s="Com carinho, de toda a KN Casa de Integração®.",fs=170)]))
 # SÁBADO
 Q.append(dict(id="sab_story1",H=1920,dur=6,sc=[dict(tp="arte",nm="lights",cor=(BE,"#C43A63",SOL,MA),k="Pergunta da semana",t="Qual foi o momento <i>mais gostoso do seu Natal?</i>",s="Responda por mensagem. Eu leio todas, com carinho.",fs=74)]))
