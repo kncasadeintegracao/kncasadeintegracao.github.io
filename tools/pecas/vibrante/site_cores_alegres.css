@@ -2,7 +2,7 @@
 /* CORES ALEGRES (proposta de 22/12/2026): a mesma paleta vibrante do Instagram também no site */
 :root{--bg:#FFF8EC;--head-bg:#0D5F64;--tab-on:#A3234E}
 .top{background:linear-gradient(100deg,#0D5F64,#1B9A9C)!important;border-bottom:4px solid #FFBD2E!important}
-.hero::after{background:linear-gradient(180deg,rgba(228,81,47,.05) 0%,rgba(228,81,47,.40) 38%,rgba(190,50,70,.90) 70%,rgba(163,35,78,.97) 100%)!important}
+.hero::after{background:radial-gradient(circle at 88% 96%,rgba(255,189,46,.45) 0,rgba(255,189,46,0) 42%),linear-gradient(180deg,rgba(13,95,100,.04) 0%,rgba(18,117,122,.38) 38%,rgba(13,95,100,.88) 70%,rgba(10,72,76,.96) 100%)!important}
 .hero h1::after{background:#FFBD2E!important;width:72px!important;height:5px!important}
 #inicio .eyebrow{color:#A3234E!important;font-weight:700!important}
 .grid .tile{box-shadow:0 7px 0 rgba(78,45,12,.13)!important;border:0!important}
