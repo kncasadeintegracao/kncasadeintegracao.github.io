@@ -15,7 +15,7 @@
 .grid .tile.wide.outros-prof{background:#4E2D0C!important;border-left:0!important}
 .rf-home{background:#FFF8EC!important;border-left:8px solid #E4512F!important}.rf-home[data-anchor]{border-left-color:#1B9A9C!important}
 .rf-selo{background:#E4512F!important;color:#fff!important}.rf-home[data-anchor] .rf-selo{background:#1B9A9C!important}
-#inicio .wrap:has(> .steps){background:#FFE7A8!important}
+#inicio .wrap:has(> .steps){background:#D3F0EC!important}
 .steps li::before{background:#E4512F!important;color:#fff!important}.steps li:nth-child(2)::before{background:#1B9A9C!important}.steps li:nth-child(3)::before{background:#A3234E!important}.steps li:nth-child(4)::before{background:#0D5F64!important}
 .steps b{color:#A3234E!important}
 .card.kitty{background:linear-gradient(140deg,#FFF0C4,#FFCF62)!important}.ki{background:linear-gradient(165deg,#FDD9D0,#F9AFA3)!important}
