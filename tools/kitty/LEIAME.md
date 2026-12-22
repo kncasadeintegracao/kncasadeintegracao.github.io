@@ -18,7 +18,13 @@ Fontes do selo: preparar como em `tools/pecas/README.md` e rodar com `KITTY_FONT
 Irônica, brincalhona, esperta, engraçada e bagunceira. Nunca é boazinha de verdade: quando diz que se comporta, que fica quietinha ou que não mexeu em nada, o "QUASE!" quer dizer NUNCA. Cada texto precisa de pelo menos dois ou três desses momentos, marcados com pausa antes, MAIÚSCULAS e um "AFF…" ou "DEMOROU…" depois: ela afirma com cara de santa, pausa, e se entrega. Por baixo da bagunça está o afeto: ela gosta da presença, da interação; o presente dela é estar junto.
 Ordem fixa: 1) a Kitty habla; 2) a Kathy interpreta, sempre depois, a partir de uma frase irônica da própria Kitty em destaque, mostrando o que há de carinho na bagunça. Nunca interpretar ao pé da letra (erro de 19/12: ler "quietinha… QUASE!" como se ela fosse calma).
 
-## NO INSTAGRAM: UMA ÚNICA POSTAGEM (Dra. Katheryne, 19/12/2026; vale para toda fala da Kitty e substitui a regra antiga de dois posts)
+## REGRA NOVA (Dra. Katheryne, 22/12/2026; substitui a "única postagem" abaixo): REELS DA KITTY + CARROSSEL "KATHY INTERPRETA" LOGO EM SEGUIDA
+O carrossel "Kathy interpreta" de 19/12 teve 325 visualizações, contra 62 do Reels da Kitty. Por isso, TODA vez que sair um Reels da Kitty com a voz dela, sai logo em seguida (mesmo horário, pasta -2-carrossel-kathy-interpreta, depois do -1-reels) um carrossel misto no mesmo tema, com `kitty_e_kathy.py`: capa "Kathy interpreta / O que a Kitty quis dizer", telas da Kitty (frase dela em balão + recorte) alternando com telas da Kathy, e cartão final. Bem lúdico, com mote que chame a atenção.
+- Foto da Kathy: sempre fotos/katheryne-2.jpg (a do gato atrás), em "foto_kathy". Grafia: sempre "Kitty" e "Kathy".
+- Varie a cada vez: fundos (fundo_kitty, fundo_kathy), recortes e poses da Kitty, foto da capa (kitty_capa). Modelos: kitty_e_kathy_natal_ano_novo.json (19/12: verde e rosa) e kitty_e_kathy_sonhos_2027.json (31/12: amarelo e verde-água).
+- Legenda: "KATHY INTERPRETA / O que a Kitty quis dizer…", a leitura da Kathy com a fonte, "O vídeo da Kitty está no post anterior. Ligue o som!", pergunta, fechamento padrão e asterisco da AAA.
+
+## (ANTIGA) NO INSTAGRAM: UMA ÚNICA POSTAGEM (Dra. Katheryne, 19/12/2026)
 A Kitty habla e a Kathy interpreta SEMPRE no mesmo post, nunca em dois. Dois formatos:
 1) Reels (o semanal): a Kitty fala de uma vez, sem ser picotada; a Kathy entra UMA vez só, no meio, quando a Kitty a chama ("E o plano da minha mãe? Fala, mãe!"), por uns 11 s; depois a Kitty volta e fecha. `kitty_kathy_reels.py` + json como `kitty_kathy_sonhos_2027.json`.
    HISTÓRIA COMPLETA, sempre nesta ordem (correção da Dra. Katheryne, 19/12/2026): abertura fixa; o problema dos humanos; o plano da Kitty (com os QUASE/AFF); o da mãe dela (tela da Kathy); o de vocês (pergunta para quem assiste); fecho fixo. Nunca deixar uma pergunta da história sem resposta.

@@ -5,11 +5,12 @@ import os,sys,json,base64
 from playwright.sync_api import sync_playwright
 from PIL import Image
 K=os.path.dirname(os.path.abspath(__file__));D=json.load(open(sys.argv[1]));OUT=os.path.abspath(sys.argv[2]);os.makedirs(OUT,exist_ok=True);src=open(K+'/kathy_interpreta.py').read();ns={'__file__':K+'/kathy_interpreta.py'};sys.argv=['x',K+'/interpreta_sonhos_2027.json',OUT];exec(src[:src.index('kathy = lambda')],ns);CSS,PAW=ns['CSS'],ns['PAW']
+if D.get('fundo_kathy'):CSS=CSS.replace('background:linear-gradient(165deg,#FFF3EC,#FBD9CE 60%,#F6BFB1)','background:'+D['fundo_kathy'])
 R=K+'/skins/recortes/'
-KA=K+'/kathy.jpg';KI=OUT+'/_kitty.jpg'
+KA=D.get('foto_kathy',K+'/kathy.jpg');KI=OUT+'/_kitty.jpg'   # foto_kathy: padrão desde 22/12/2026 = fotos/katheryne-2.jpg (a do gato)
 star='<svg width="1080" height="1350" style="position:absolute;inset:0">'+''.join(f'<path transform="translate({x} {y}) scale({s})" d="M0 -10Q1.5 -1.5 10 0Q1.5 1.5 0 10Q-1.5 1.5 -10 0Q-1.5 -1.5 0 -10Z" fill="#E9B949" opacity=".8"/>' for x,y,s in[(80,190,2.6),(1000,230,3),(130,1180,2.2),(970,1140,2.6),(540,150,1.8),(60,640,1.8),(1020,700,2)])+'</svg>'
 hat='<svg viewBox="0 0 200 150" style="position:absolute;{0}"><path d="M28 112Q40 20 120 14Q176 18 182 84Q150 62 138 60Q160 90 162 112Z" fill="#C0503F"/><path d="M120 14Q176 18 182 84Q150 62 138 60Z" fill="#A23E30"/><rect x="14" y="100" width="164" height="34" rx="17" fill="#FFFDF8"/><circle cx="184" cy="92" r="17" fill="#FFFDF8"/></svg>'
-GRN='background:linear-gradient(165deg,#F2FBF8,#CDEDE7 60%,#9ED8D1)'
+GRN='background:'+D.get('fundo_kitty','linear-gradient(165deg,#F2FBF8,#CDEDE7 60%,#9ED8D1)')
 def kit(img,w,t,fs,h='',b=-10):return f'''<style>body{{{GRN}!important}}.f,.f em{{color:#1F5558!important}}</style>{star}<div style="position:absolute;top:150px;left:70px;right:70px;background:#FFFDF8;border:8px solid #1F5558;border-radius:56px;padding:40px 44px 32px;text-align:center"><div style="font:700 34px/1 BL;color:#C0756A;letter-spacing:.04em;margin-bottom:16px">KITTY*</div><div style="font:700 {fs}px/1.08 BL;color:#1F5558;text-wrap:balance">{t}</div></div><div style="position:absolute;left:0;right:0;bottom:{b}px;display:flex;justify-content:center"><div style="position:relative;width:{w}px"><img src="file://{R}{img}" style="width:100%;display:block">{h}</div></div><div style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:640px;height:46px;border-radius:99px;background:rgba(255,253,248,.9)"></div>'''
 def kat(t,n,f):return f'''{star}<div class="m" style="gap:40px"><img class="c" src="file://{KA}" style="width:{n}px;height:{n}px"><div style="background:rgba(255,253,248,.92);border:8px solid #C0756A;border-radius:56px;padding:38px 46px 42px;width:100%"><div style="font:700 34px/1 BL;color:#C0756A;letter-spacing:.04em;margin-bottom:16px">KATHY</div><div class="t" style="font-size:{f}px">{t}</div></div></div>'''
 c=D['capa'];z=D['final']
@@ -17,7 +18,7 @@ P=[f'''{star}<div class="m" style="gap:30px"><div style="display:flex;align-item
 for t in D['telas']:
     P.append(kit(t['foto'],t['largura'],t['kitty'],t.get('tam',84),hat.format(t['gorro']) if t.get('gorro') else '',t['baixo']) if 'kitty' in t else kat(t['kathy'],t.get('foto',320),t.get('tam',62)))
 P.append(f'''{star}<div class="m" style="gap:26px"><div class="t" style="font-size:66px;line-height:1.14">{z['frase']}</div><div style="display:flex;align-items:center"><img class="c" src="file://{KI}" style="width:260px;height:260px">{PAW}<img class="c" src="file://{KA}" style="width:260px;height:260px"></div><div style="font:600 48px CG;color:#7A382E">{z['beijo']}</div><div style="font-size:30px;line-height:1.5;font-weight:500">{z['pergunta']}</div><div style="background:#1F5558;color:#fff;border-radius:99px;padding:18px 46px;font-weight:600;font-size:29px">Para agendar, link na bio</div><div style="font-size:20px;line-height:1.5">*Kitty faz parte da KN Casa de Integração® e é cão de Atividade Assistida por Animais (AAA).<br>{z['fonte']}<br>© 2026 KN Casa de Integração®. Todos os direitos reservados.</div></div>''')
-i=Image.open(K+'/kitty_natal.jpg').convert('RGB');i.crop((130,130,960,960)).resize((700,700)).save(KI,quality=95)
+q=D.get('kitty_capa',{});i=Image.open(q.get('arquivo',K+'/kitty_natal.jpg')).convert('RGB');i.crop(tuple(q.get('recorte',(130,130,960,960)))).resize((700,700)).save(KI,quality=95)
 with sync_playwright() as pw:
     g=pw.chromium.launch(args=['--allow-file-access-from-files']).new_page(viewport=dict(width=1080,height=1350))
     for n,p in enumerate(P,1):
