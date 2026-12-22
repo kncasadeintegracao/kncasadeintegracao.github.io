@@ -1,0 +1,25 @@
+<style id="cores-alegres">
+/* CORES ALEGRES (proposta de 22/12/2026): a mesma paleta vibrante do Instagram também no site */
+:root{--bg:#FFF8EC;--head-bg:#0D5F64;--tab-on:#A3234E}
+.top{background:linear-gradient(100deg,#0D5F64,#1B9A9C)!important;border-bottom:4px solid #FFBD2E!important}
+.hero::after{background:linear-gradient(180deg,rgba(228,81,47,.05) 0%,rgba(228,81,47,.40) 38%,rgba(190,50,70,.90) 70%,rgba(163,35,78,.97) 100%)!important}
+.hero h1::after{background:#FFBD2E!important;width:72px!important;height:5px!important}
+#inicio .eyebrow{color:#A3234E!important;font-weight:700!important}
+.grid .tile{box-shadow:0 7px 0 rgba(78,45,12,.13)!important;border:0!important}
+.grid .tile:nth-child(1){background:#0D5F64!important}
+.grid .tile:nth-child(2){background:#1B9A9C!important}.grid .tile:nth-child(2) b,.grid .tile:nth-child(2) span{color:#fff!important}
+.grid .tile.wide.orient{background:#FFBD2E!important;border-left:0!important}.grid .tile.orient b,.grid .tile.orient span{color:#4E2D0C!important}
+.grid .tile.t-grupos{background:#E4512F!important}.grid .tile.t-grupos b,.grid .tile.t-grupos span{color:#FFF8EC!important}
+.grid .tile.t-cursos{background:#F9AFA3!important}.grid .tile.t-cursos b,.grid .tile.t-cursos span{color:#4E2D0C!important}
+.grid .tile:nth-child(6){background:#A3234E!important;border-left:0!important}
+.grid .tile.wide.outros-prof{background:#4E2D0C!important;border-left:0!important}
+.btn,.btn.ghost{background:#FFBD2E!important;color:#4E2D0C!important;box-shadow:0 5px 0 rgba(78,45,12,.18)!important}
+.btn.ghost{background:#E4512F!important;color:#FFF8EC!important}.btn.ghost::before{background:#FFF8EC!important}
+.rf-home{background:#FFF8EC!important;border-left:8px solid #E4512F!important}.rf-home[data-anchor]{border-left-color:#1B9A9C!important}
+.rf-selo{background:#E4512F!important;color:#fff!important}.rf-home[data-anchor] .rf-selo{background:#1B9A9C!important}
+#inicio .wrap:has(> .steps){background:#FFE7A8!important}
+.steps li::before{background:#E4512F!important;color:#fff!important}.steps li:nth-child(2)::before{background:#1B9A9C!important}.steps li:nth-child(3)::before{background:#A3234E!important}.steps li:nth-child(4)::before{background:#0D5F64!important}
+.steps b{color:#A3234E!important}
+.card.kitty{background:linear-gradient(140deg,#FFF0C4,#FFCF62)!important}.ki{background:linear-gradient(165deg,#FDD9D0,#F9AFA3)!important}
+.kk-launch{background:#A3234E!important}
+</style>
