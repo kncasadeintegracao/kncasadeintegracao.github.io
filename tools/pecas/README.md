@@ -70,3 +70,10 @@ Ela achou as peças monocromáticas ("quase o mesmo tom de verdinho"). Modelo: `
 - Selo do nome sempre no topo; nas capas de Reels ele fica em y=276, para aparecer na grade (recorte 3:4). Conferir a grade inteira antes de mostrar.
 - Kitty mantém o visual próprio dela.
 - `vibrante/semana.py`: semana inteira (cartões, Reels, stories) com `arte_v.js` (os desenhos de arte.js em cores vivas). Em $KN_WORK: `arte_v.js`, fontes (mais @fontsource/fraunces@5.2.9 e baloo-2) e fotos com os recortes `_cut.png` (feitos com `cut.py`, rembg). `FRAME=1` gera só quadros. A semana de 21 a 27/12 nesse visual foi aprovada por ela em 21/12; quadro de referência: artefato "Cores novas da KN".
+
+## TRILHAS DOS REELS: BANDA ANIMADA (pedido e aprovado pela Dra. Katheryne em 22/12/2026; vale daqui para a frente)
+Ela achou as trilhas antigas "xoxas, tristinhas" e o som sintetizado "robótico". Padrão novo: `music_banda.py` (composição original do Claude tocada com instrumentos gravados do banco GeneralUser GS, de S. Christian Collins; licença v2.0 permite uso comercial).
+- Banco: `curl -L -o $KN_WORK/mus/sf/gu.sf2 https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/main/GeneralUser-GS.sf2` e `pip install --break-system-packages --no-deps tinysoundfont`. Caminho em $KN_SF2.
+- Uso: `python3 music_banda.py saida.wav duracao [festa]` e depois `ffmpeg ... -af loudnorm=I=-14:TP=-1.5:LRA=9`.
+- Sempre animada, tom maior, 118 a 128 bpm, com bateria, baixo, violão, piano e melodia (flauta, metais, glockenspiel, cordas). Mude o arranjo a cada semana (tom, andamento, melodia, instrumentos em P), para não repetir a mesma música. "festa" = guizos, só em datas festivas.
+- Não usar mais music.py (piano lento) nem music_festa.py. O Reels da Kitty continua só com a voz dela.
