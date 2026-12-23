@@ -1,0 +1,176 @@
+{
+ "novas": {
+  "Oi, gente! Kitty de novo!": [
+   "Oi, gente! Quíti de novo!",
+   "Oi, gente! Quítchi de novo!",
+   "Oi gente! É a Quíti de novo!"
+  ],
+  "Volta às aulas! Já arrumei a minha mochila.": [
+   "Volta às aulas! Já arrumei a minha mochila."
+  ],
+  "Tem bolinha, petisco…": [
+   "Tem bolinha, petisco,"
+  ],
+  "e um caderno… para roer.": [
+   "E um caderno, para roer."
+  ],
+  "No primeiro dia, eu fico calminha…": [
+   "No primeiro dia, eu fico calminha."
+  ],
+  "Não choro na porta…": [
+   "Não choro na porta."
+  ],
+  "DEMOROU…": [
+   "Demorou!",
+   "Demorou..."
+  ],
+  "Sabe qual é o segredo?": [
+   "Sabe qual é o segredo?"
+  ],
+  "Alguém que diz: eu volto para te buscar!": [
+   "Alguém que diz: eu volto para te buscar!"
+  ],
+  "E o que a minha mãe acha disso?": [
+   "E o que a minha mãe acha disso?"
+  ],
+  "Ela conta no próximo post!": [
+   "Ela conta no próximo póst!"
+  ],
+  "E VOCÊS, humanos? Como foi o seu primeiro dia de aula?": [
+   "E vocês, humanos? Como foi o seu primeiro dia de aula?"
+  ],
+  "Conta aqui para mim!": [
+   "Conta aqui para mim!"
+  ],
+  "um ano de escola cheio de amigos!": [
+   "Um ano de escola cheio de amigos!"
+  ]
+ },
+ "ouvir": {
+  "Oi, gente! Kitty de novo!": "oi gente quiti de novo",
+  "Volta às aulas! Já arrumei a minha mochila.": "volta as aulas ja arrumei a minha mochila",
+  "Tem bolinha, petisco…": "tem bolinha petisco",
+  "e um caderno… para roer.": "e um caderno para roer",
+  "No primeiro dia, eu fico calminha…": "no primeiro dia eu fico calminha",
+  "Não choro na porta…": "nao choro na porta",
+  "DEMOROU…": "demorou",
+  "Sabe qual é o segredo?": "sabe qual e o segredo",
+  "Alguém que diz: eu volto para te buscar!": "alguem que diz eu volto para te buscar",
+  "E o que a minha mãe acha disso?": "e o que a minha mae acha disso",
+  "Ela conta no próximo post!": "ela conta no proximo post",
+  "E VOCÊS, humanos? Como foi o seu primeiro dia de aula?": "e voces humanos como foi o seu primeiro dia de aula",
+  "Conta aqui para mim!": "conta aqui para mim",
+  "um ano de escola cheio de amigos!": "um ano de escola cheio de amigos"
+ },
+ "ordem": [
+  [
+   "Au, au, au!",
+   0.4
+  ],
+  [
+   "Tá… vou HABLAR!",
+   0.6
+  ],
+  [
+   "Oi, gente! Kitty de novo!",
+   0.55
+  ],
+  [
+   "Volta às aulas! Já arrumei a minha mochila.",
+   0.55
+  ],
+  [
+   "Tem bolinha, petisco…",
+   0.45
+  ],
+  [
+   "e um caderno… para roer.",
+   0.5
+  ],
+  [
+   "AFF…",
+   0.65
+  ],
+  [
+   "No primeiro dia, eu fico calminha…",
+   0.6
+  ],
+  [
+   "QUASE!",
+   0.4
+  ],
+  [
+   "AFF…",
+   0.55
+  ],
+  [
+   "Não choro na porta…",
+   0.6
+  ],
+  [
+   "QUASE!",
+   0.4
+  ],
+  [
+   "DEMOROU…",
+   0.65
+  ],
+  [
+   "Sabe qual é o segredo?",
+   0.5
+  ],
+  [
+   "Alguém que diz: eu volto para te buscar!",
+   0.75
+  ],
+  [
+   "E o que a minha mãe acha disso?",
+   0.45
+  ],
+  [
+   "Ela conta no próximo post!",
+   0.65
+  ],
+  "K",
+  [
+   "E VOCÊS, humanos? Como foi o seu primeiro dia de aula?",
+   0.7
+  ],
+  [
+   "Conta aqui para mim!",
+   0.7
+  ],
+  [
+   "De toda a equipe da KN Casa de Integração®:",
+   0.4
+  ],
+  [
+   "um ano de escola cheio de amigos!",
+   0.7
+  ],
+  [
+   "Por mais carinhos… e petiscos!",
+   0.5
+  ],
+  [
+   "Em troca: puladas e LAMBEIJOS!",
+   0.55
+  ],
+  [
+   "Barriga à disposição. Que mais?",
+   0.6
+  ],
+  [
+   "Tá? Sempre isso!",
+   0.65
+  ],
+  [
+   "Au, au, au!",
+   0.5
+  ],
+  [
+   "Pateado: Kitty!",
+   0.4
+  ]
+ ]
+}

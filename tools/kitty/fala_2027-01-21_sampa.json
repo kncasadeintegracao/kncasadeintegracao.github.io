@@ -1,0 +1,190 @@
+{
+ "novas": {
+  "Oi, gente! Kitty de novo!": [
+   "Oi, gente! Quíti de novo!"
+  ],
+  "Hoje eu vou passear por São Paulo!": [
+   "Hoje eu vou passear por São Paulo!"
+  ],
+  "Vocês, humanos, andam TÃO rápido…": [
+   "Vocês, humanos, andam tão rápido!"
+  ],
+  "buzina, metrô, celular…": [
+   "Buzina, metrô, celular."
+  ],
+  "Eu? Nunca puxo a guia…": [
+   "Eu? Nunca puxo a guia."
+  ],
+  "Cheiro só UM poste por quarteirão…": [
+   "Cheiro só um poste por quarteirão."
+  ],
+  "DEMOROU…": [
+   "Demorou!",
+   "Demorou..."
+  ],
+  "Quando o coração acelera, sabe o que eu faço?": [
+   "Quando o coração acelera, sabe o que eu faço?"
+  ],
+  "Paro, respiro…": [
+   "Paro. Respiro."
+  ],
+  "e deito na grama!": [
+   "E deito na grama!"
+  ],
+  "Viu? Pausa também é cuidado.": [
+   "Viu? Pausa também é cuidado."
+  ],
+  "E o que a minha mãe acha disso?": [
+   "E o que a minha mãe acha disso?"
+  ],
+  "Ela conta no próximo post!": [
+   "Ela conta no próximo póst!"
+  ],
+  "E VOCÊS, humanos? Onde vocês respiram em Sampa?": [
+   "E vocês, humanos? Onde vocês respiram em Sampa?"
+  ],
+  "Conta aqui para mim!": [
+   "Conta aqui para mim!"
+  ],
+  "uma semana com menos pressa!": [
+   "Uma semana com menos pressa!"
+  ]
+ },
+ "ouvir": {
+  "Oi, gente! Kitty de novo!": "oi gente quiti de novo",
+  "Hoje eu vou passear por São Paulo!": "hoje eu vou passear por sao paulo",
+  "Vocês, humanos, andam TÃO rápido…": "voces humanos andam tao rapido",
+  "buzina, metrô, celular…": "buzina metro celular",
+  "Eu? Nunca puxo a guia…": "eu nunca puxo a guia",
+  "Cheiro só UM poste por quarteirão…": "cheiro so um poste por quarteirao",
+  "DEMOROU…": "demorou",
+  "Quando o coração acelera, sabe o que eu faço?": "quando o coracao acelera sabe o que eu faco",
+  "Paro, respiro…": "paro respiro",
+  "e deito na grama!": "e deito na grama",
+  "Viu? Pausa também é cuidado.": "viu pausa tambem e cuidado",
+  "E o que a minha mãe acha disso?": "e o que a minha mae acha disso",
+  "Ela conta no próximo post!": "ela conta no proximo post",
+  "E VOCÊS, humanos? Onde vocês respiram em Sampa?": "e voces humanos onde voces respiram em sampa",
+  "Conta aqui para mim!": "conta aqui para mim",
+  "uma semana com menos pressa!": "uma semana com menos pressa"
+ },
+ "ordem": [
+  [
+   "Au, au, au!",
+   0.4
+  ],
+  [
+   "Tá… vou HABLAR!",
+   0.6
+  ],
+  [
+   "Oi, gente! Kitty de novo!",
+   0.55
+  ],
+  [
+   "Hoje eu vou passear por São Paulo!",
+   0.6
+  ],
+  [
+   "Vocês, humanos, andam TÃO rápido…",
+   0.45
+  ],
+  [
+   "buzina, metrô, celular…",
+   0.5
+  ],
+  [
+   "AFF…",
+   0.65
+  ],
+  [
+   "Eu? Nunca puxo a guia…",
+   0.6
+  ],
+  [
+   "QUASE!",
+   0.4
+  ],
+  [
+   "AFF…",
+   0.55
+  ],
+  [
+   "Cheiro só UM poste por quarteirão…",
+   0.6
+  ],
+  [
+   "QUASE!",
+   0.4
+  ],
+  [
+   "DEMOROU…",
+   0.65
+  ],
+  [
+   "Quando o coração acelera, sabe o que eu faço?",
+   0.5
+  ],
+  [
+   "Paro, respiro…",
+   0.55
+  ],
+  [
+   "e deito na grama!",
+   0.65
+  ],
+  [
+   "Viu? Pausa também é cuidado.",
+   0.75
+  ],
+  [
+   "E o que a minha mãe acha disso?",
+   0.45
+  ],
+  [
+   "Ela conta no próximo post!",
+   0.65
+  ],
+  "K",
+  [
+   "E VOCÊS, humanos? Onde vocês respiram em Sampa?",
+   0.7
+  ],
+  [
+   "Conta aqui para mim!",
+   0.7
+  ],
+  [
+   "De toda a equipe da KN Casa de Integração®:",
+   0.4
+  ],
+  [
+   "uma semana com menos pressa!",
+   0.7
+  ],
+  [
+   "Por mais carinhos… e petiscos!",
+   0.5
+  ],
+  [
+   "Em troca: puladas e LAMBEIJOS!",
+   0.55
+  ],
+  [
+   "Barriga à disposição. Que mais?",
+   0.6
+  ],
+  [
+   "Tá? Sempre isso!",
+   0.65
+  ],
+  [
+   "Au, au, au!",
+   0.5
+  ],
+  [
+   "Pateado: Kitty!",
+   0.4
+  ]
+ ]
+}

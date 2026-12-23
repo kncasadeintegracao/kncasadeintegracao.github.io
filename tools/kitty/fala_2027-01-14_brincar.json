@@ -1,0 +1,194 @@
+{
+ "novas": {
+  "Oi, gente! Kitty de novo!": [
+   "Oi, gente! Quíti de novo!"
+  ],
+  "Férias! Sabe do que eu mais gosto?": [
+   "Férias! Sabe do que eu mais gosto?"
+  ],
+  "BRINCAR!": [
+   "Brincar!"
+  ],
+  "Vocês, humanos, dão tablet para as crianças…": [
+   "Vocês, humanos, dão tablet para as crianças."
+  ],
+  "e esquecem da bolinha.": [
+   "E esquecem da bolinha."
+  ],
+  "Eu não preciso de tela, tá?": [
+   "Eu não preciso de tela, tá?"
+  ],
+  "Um graveto, uma meia velha…": [
+   "Um graveto, uma meia velha."
+  ],
+  "e pronto: diversão o dia inteiro!": [
+   "E pronto! Diversão o dia inteiro!"
+  ],
+  "Eu só brinco com os MEUS brinquedos…": [
+   "Eu só brinco com os meus brinquedos."
+  ],
+  "DEMOROU…": [
+   "Demorou!",
+   "Demorou..."
+  ],
+  "Mas o melhor brinquedo do mundo…": [
+   "Mas o melhor brinquedo do mundo,"
+  ],
+  "é gente que brinca junto!": [
+   "É gente que brinca junto!"
+  ],
+  "E o que a minha mãe acha disso?": [
+   "E o que a minha mãe acha disso?"
+  ],
+  "Ela conta no próximo post!": [
+   "Ela conta no próximo póst!"
+  ],
+  "E VOCÊS, humanos? Do que vocês brincavam?": [
+   "E vocês, humanos? Do que vocês brincavam?"
+  ],
+  "Conta aqui para mim!": [
+   "Conta aqui para mim!"
+  ],
+  "férias com muita brincadeira!": [
+   "Férias com muita brincadeira!"
+  ]
+ },
+ "ouvir": {
+  "Oi, gente! Kitty de novo!": "oi gente quiti de novo",
+  "Férias! Sabe do que eu mais gosto?": "ferias sabe do que eu mais gosto",
+  "BRINCAR!": "brincar",
+  "Vocês, humanos, dão tablet para as crianças…": "voces humanos dao tablet para as criancas",
+  "e esquecem da bolinha.": "e esquecem da bolinha",
+  "Eu não preciso de tela, tá?": "eu nao preciso de tela ta",
+  "Um graveto, uma meia velha…": "um graveto uma meia velha",
+  "e pronto: diversão o dia inteiro!": "e pronto diversao o dia inteiro",
+  "Eu só brinco com os MEUS brinquedos…": "eu so brinco com os meus brinquedos",
+  "DEMOROU…": "demorou",
+  "Mas o melhor brinquedo do mundo…": "mas o melhor brinquedo do mundo",
+  "é gente que brinca junto!": "e gente que brinca junto",
+  "E o que a minha mãe acha disso?": "e o que a minha mae acha disso",
+  "Ela conta no próximo post!": "ela conta no proximo post",
+  "E VOCÊS, humanos? Do que vocês brincavam?": "e voces humanos do que voces brincavam",
+  "Conta aqui para mim!": "conta aqui para mim",
+  "férias com muita brincadeira!": "ferias com muita brincadeira"
+ },
+ "ordem": [
+  [
+   "Au, au, au!",
+   0.4
+  ],
+  [
+   "Tá… vou HABLAR!",
+   0.6
+  ],
+  [
+   "Oi, gente! Kitty de novo!",
+   0.55
+  ],
+  [
+   "Férias! Sabe do que eu mais gosto?",
+   0.5
+  ],
+  [
+   "BRINCAR!",
+   0.65
+  ],
+  [
+   "Vocês, humanos, dão tablet para as crianças…",
+   0.45
+  ],
+  [
+   "e esquecem da bolinha.",
+   0.5
+  ],
+  [
+   "AFF…",
+   0.65
+  ],
+  [
+   "Eu não preciso de tela, tá?",
+   0.55
+  ],
+  [
+   "Um graveto, uma meia velha…",
+   0.45
+  ],
+  [
+   "e pronto: diversão o dia inteiro!",
+   0.65
+  ],
+  [
+   "Eu só brinco com os MEUS brinquedos…",
+   0.6
+  ],
+  [
+   "QUASE!",
+   0.4
+  ],
+  [
+   "AFF…",
+   0.55
+  ],
+  [
+   "DEMOROU…",
+   0.65
+  ],
+  [
+   "Mas o melhor brinquedo do mundo…",
+   0.45
+  ],
+  [
+   "é gente que brinca junto!",
+   0.75
+  ],
+  [
+   "E o que a minha mãe acha disso?",
+   0.45
+  ],
+  [
+   "Ela conta no próximo post!",
+   0.65
+  ],
+  "K",
+  [
+   "E VOCÊS, humanos? Do que vocês brincavam?",
+   0.7
+  ],
+  [
+   "Conta aqui para mim!",
+   0.7
+  ],
+  [
+   "De toda a equipe da KN Casa de Integração®:",
+   0.4
+  ],
+  [
+   "férias com muita brincadeira!",
+   0.7
+  ],
+  [
+   "Por mais carinhos… e petiscos!",
+   0.5
+  ],
+  [
+   "Em troca: puladas e LAMBEIJOS!",
+   0.55
+  ],
+  [
+   "Barriga à disposição. Que mais?",
+   0.6
+  ],
+  [
+   "Tá? Sempre isso!",
+   0.65
+  ],
+  [
+   "Au, au, au!",
+   0.5
+  ],
+  [
+   "Pateado: Kitty!",
+   0.4
+  ]
+ ]
+}
