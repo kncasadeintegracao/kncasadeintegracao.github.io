@@ -91,3 +91,6 @@ Ela quer que eu atue como agência de publicidade e artista: fundos não só cha
 - Fotos criativas de bancos gratuitos: vista de cima, mãos, cores fortes; recortes em formas orgânicas (blob), arcos e cápsulas; às vezes em duotone nas cores da KN.
 - Etiquetas inclinadas como adesivos, com sombra deslocada.
 - Variar a combinação a cada peça: nem tudo em degradê, nem tudo chapado.
+
+## SOM DOS REELS: NATUREZA (pedido da Dra. Katheryne em 23/12/2026; substitui as trilhas de banda até ela pedir outra coisa)
+Ela achou as trilhas de music_banda.py "chatas" e pediu sons de natureza, singelos. Use tools/pecas/ambiente.py (mar, brilhos = mar com brilhos, chuva, passaros, riacho, sinos), variando de um Reels para o outro, e troque o áudio com média de volume perto de -22 dB (ffmpeg volumedetect + volume, depois alimiter). Primeiros usos: 23/12 mar; 28/12 pássaros; 30/12 chuva leve; 1/1 mar com brilhos (escolha dela); 4/1 riacho; 6/1 sinos. O Reels da Kitty segue só com a voz dela.
