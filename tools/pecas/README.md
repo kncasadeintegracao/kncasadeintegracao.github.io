@@ -82,3 +82,12 @@ Ela achou as trilhas antigas "xoxas, tristinhas" e o som sintetizado "robótico"
 - CORES DO SITE: proposta `vibrante/site_cores_alegres.css` (22/12/2026), aprovada pela Dra. Katheryne em 22/12/2026 (teste 3: boas-vindas em verde e ocre, botões clicáveis sempre dourados). Entra como último <style> antes do </body> do index.html e de todo index_novo.
 
 - KITTY + KATHY INTERPRETA (22/12/2026): todo Reels da Kitty vem seguido, no mesmo horário, do carrossel "Kathy interpreta" (ver tools/kitty/LEIAME.md, "REGRA NOVA"). Foto da Kathy: fotos/katheryne-2.jpg.
+
+## VISUAL ORGÂNICO E PUBLICITÁRIO (pedido e aprovado pela Dra. Katheryne em 23/12/2026; vale para TODAS as publicações daqui para a frente)
+Ela quer que eu atue como agência de publicidade e artista: fundos não só chapados, com fluidez e movimento. Modelos: `vibrante/experimental.py` (Reels de 23/12, referência) e `vibrante/organico.py` + `render_org.py` (camada aplicada a qualquer peça).
+- Fundos: alternar cor sólida com degradês de várias cores que se movem devagar (mesh), textura granulada leve, pontilhados e figuras geométricas flutuando (círculos, triângulos, ondinhas, cruzinhas, meia-lua), sempre nas margens, nunca sobre o texto.
+- Desenhos com traço de caneta tremido (filtro rough) e rabiscos que se desenham na tela (círculos em volta de fotos, setas, sublinhados).
+- Palavra-chave do título com pincelada de marca-texto que se pinta na hora, ou sublinhado à mão.
+- Fotos criativas de bancos gratuitos: vista de cima, mãos, cores fortes; recortes em formas orgânicas (blob), arcos e cápsulas; às vezes em duotone nas cores da KN.
+- Etiquetas inclinadas como adesivos, com sombra deslocada.
+- Variar a combinação a cada peça: nem tudo em degradê, nem tudo chapado.
