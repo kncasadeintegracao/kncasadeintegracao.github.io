@@ -3,5 +3,6 @@
   "tipo": "site",
   "acao": "trocar_index",
   "arquivo": "index_novo.html",
-  "status": "aprovado"
+  "status": "publicado",
+  "publicado_em": "2026-12-23 22:34"
 }
