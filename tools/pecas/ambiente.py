@@ -1,5 +1,6 @@
 # Sons de ambiente para Reels, no lugar de música (pedido da Dra. Katheryne em 23/12/2026: as trilhas de banda ficaram "chatas").
-# Tudo sintetizado aqui, sem gravação de terceiros. Uso: python3 ambiente.py saida.wav duracao estilo   (estilo: mar | chuva | brilhos)
+# Padrão para Reels até a Dra. Katheryne pedir outra coisa (23/12/2026): sons de natureza, singelos. Ela aprovou mar, mar com brilhos e chuva leve.
+# Tudo sintetizado aqui, sem gravação de terceiros. Uso: python3 ambiente.py saida.wav duracao estilo   (estilo: mar | chuva | brilhos | passaros | riacho | sinos)
 import sys,wave,numpy as np
 from scipy.signal import butter,lfilter
 sr=44100;d=float(sys.argv[2]);est=sys.argv[3];n=int(sr*d);rng=np.random.default_rng(23);t=np.arange(n)/sr
@@ -29,9 +30,39 @@ def brilhos(ch):
     y=x.copy()
     for k,dl in enumerate([.21,.37,.53]):j=int(dl*sr*(1+.03*ch));y[j:]+=x[:-j]*(.45/(k+1))
     return y
+def passaros(ch):
+    x=hp(rng.standard_normal(n),300)*.012  # brisa
+    x=lp(x,1500)
+    p=rng.uniform(.2,.8)
+    while p<d-1:
+        f0=rng.uniform(2600,4200);k=rng.integers(2,6);i=int(p*sr)
+        for j in range(k):   # um canto = 2 a 5 trinados
+            m=int(rng.uniform(.06,.14)*sr);u=np.arange(m)/sr;sw=f0*(1+rng.uniform(-.25,.35)*u/u[-1])
+            s_=np.sin(2*np.pi*np.cumsum(sw)/sr+2*np.sin(2*np.pi*rng.uniform(25,45)*u))*np.sin(np.pi*u/u[-1])**2*rng.uniform(.10,.2)
+            a=i+j*int(m*1.3);e=min(m,n-a)
+            if e>0:x[a:a+e]+=s_[:e]*(.6 if ch else 1)
+        p+=rng.uniform(.5,1.8)
+    return x
+def riacho(ch):
+    x=bp(rng.standard_normal(n),300,3000)*.05
+    for k in range(int(d*45)):
+        i=int(rng.uniform(0,n-4000));m=int(rng.uniform(600,2500));u=np.arange(m)/sr;f=rng.uniform(400,1400)*(1+u*rng.uniform(2,6))
+        x[i:i+m]+=np.sin(2*np.pi*np.cumsum(f)/sr)*np.exp(-u*rng.uniform(25,60))*rng.uniform(.04,.12)
+    return x+passaros(ch)*.35
+def sinos(ch):
+    x=lp(rng.standard_normal(n),700)*.04*(1+.6*np.sin(2*np.pi*t/7+ch));esc=[784,880,1046.5,1174.7,1318.5,1568]
+    p=.4
+    while p<d-2:
+        for j in range(rng.integers(1,4)):
+            f=esc[rng.integers(len(esc))];m=int(3*sr);u=np.arange(m)/sr;i=int((p+j*rng.uniform(.08,.2))*sr)
+            s_=(np.sin(2*np.pi*f*u)+.5*np.sin(2*np.pi*f*2.4*u)+.25*np.sin(2*np.pi*f*4.1*u))*np.exp(-u*1.6)*rng.uniform(.06,.13)
+            e=min(m,n-i);x[i:i+e]+=s_[:e]
+        p+=rng.uniform(1.2,2.6)
+    return x
 if est=='mar':L=[ondas(c) for c in range(2)]
 elif est=='chuva':L=[chuva(c) for c in range(2)]
-else:L=[ondas(c)*.55+brilhos(c) for c in range(2)]
+elif est=='brilhos':L=[ondas(c)*.55+brilhos(c) for c in range(2)]
+else:L=[globals()[est](c) for c in range(2)]
 x=np.stack(L,1);x/=np.abs(x).max()+1e-9;x*=.8
 fi=int(1.2*sr);x[:fi]*=np.linspace(0,1,fi)[:,None];fo=int(2*sr);x[-fo:]*=np.linspace(1,0,fo)[:,None]
 w=wave.open(sys.argv[1],'wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(sr);w.writeframes((x*32767).astype('<i2').tobytes());w.close()
