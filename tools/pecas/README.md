@@ -94,3 +94,11 @@ Ela quer que eu atue como agência de publicidade e artista: fundos não só cha
 
 ## SOM DOS REELS: NATUREZA (pedido da Dra. Katheryne em 23/12/2026; substitui as trilhas de banda até ela pedir outra coisa)
 Ela achou as trilhas de music_banda.py "chatas" e pediu sons de natureza, singelos. Use tools/pecas/ambiente.py (mar, brilhos = mar com brilhos, chuva, passaros, riacho, sinos), variando de um Reels para o outro, e troque o áudio com média de volume perto de -22 dB (ffmpeg volumedetect + volume, depois alimiter). Primeiros usos: 23/12 mar; 28/12 pássaros; 30/12 chuva leve; 1/1 mar com brilhos (escolha dela); 4/1 riacho; 6/1 sinos. O Reels da Kitty segue só com a voz dela.
+
+
+## TUDO PASSA PELA KIKA (padrão pedido pela Dra. Katheryne em 26/12/2026; vale para sempre, no site e no Instagram)
+Ela quer controle de tudo: todo contato (agendar, valores, grupos, minicursos, sala de grupos, palestras, parcerias, currículo) passa pela Kika, que registra no e-mail kncasadeintegracao@gmail.com (FormSubmit, já ativado).
+- Legendas: nunca escrever o WhatsApp 94977-2000 (Dayana) nem outro número. Fechar com "Para agendar, fale com a KN pelo link da bio." (o link da bio é https://kncasadeintegracao.com/?kika).
+- Cartões e imagens: nunca imprimir número de telefone. Usar "Agende pelo link da bio, com a Kika" (ou "fale com a Kika pelo link da bio").
+- Site: botões de agendar podem continuar com o link wa.me do 2000 no HTML; o script da Kika intercepta e abre o formulário de agendamento (nome, WhatsApp, serviço, presencial/online, 2 opções de dia e período). Sala de grupos, palestras e parcerias também são interceptados. O 2000 só aparece no fim do formulário de agendamento.
+- Link direto para o formulário: https://kncasadeintegracao.com/?agendar (usado na saudação do WhatsApp da Kika, 91201-6881).
