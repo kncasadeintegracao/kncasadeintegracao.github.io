@@ -6,7 +6,7 @@ import semana as W, organico as O, exp as EX
 from playwright.sync_api import sync_playwright
 JS=open(f"{S}/arte_v4.js").read()
 FRA="#A3234E";W.Q.clear();Q=[]
-K="A Kika responde na hora, pelo site. Para agendar: WhatsApp (11) 94977-2000, de segunda a sexta, das 10h às 16h."
+K="Agende sua consulta pelo link da bio, com a Kika. Ela responde na hora, a qualquer dia e horário."
 OUT=f"{S}/w04";W.OUT=OUT
 def capa(id,bg,ph,shape,title,k="",cta="Arraste →",duo=None,H=1350,seed=1,pg="",fs=None,ct=CR,pos="xMidYMid slice"):
     st=H>1500;spots={TQ:[TQ,"#35B3B1",SOL,PT],SOL:["#FFD86E","#F4872B",RO,"#FFE7A8"],CO:["#F28A3C",FRA,"#FF7A59",SOL],PT:[TQ,"#12757A",SOL,"#0A4A4E"],RO:["#F06A8E",SOL,"#FDD0C6",CO],BE:[CO,"#F06A8E",SOL,"#C43A63"]}[bg]
@@ -49,7 +49,7 @@ piece("ja_segr",1920,24,[dict(html=SEGR),A("caderno",(TQ,CR,PT,CR),"Sem lista <i
 # ---------- TERÇA 5/1, 12h30 ----------
 piece("ja_ter_c01",1350,0,[dict(html=capa("terc",CO,"6255881","capsula",f"A {hl('primeira consulta',SOL)} na KN","Passo a passo",seed=7,pg="1/7",fs=92))],y27=True)
 card("ja_ter_c02","2/7",A("porta",(PT,CR,SOL,MA),"Você manda um “Oi” <i>para a Kika.</i>","Nossa assistente virtual responde na hora, a qualquer dia e horário, e mostra as opções.",n=1,raio=TQ),True)
-card("ja_ter_c03","3/7",F("23496577",(SOL,SOL,PT,CR),"Você agenda <i>com a secretaria.</i>","Pelo WhatsApp (11) 94977-2000, de segunda a sexta, das 10h às 16h.",n=2,fio=CO,pos="60% 40%"),True)
+card("ja_ter_c03","3/7",F("23496577",(SOL,SOL,PT,CR),"Você agenda <i>com a secretaria.</i>","Pela Kika, no link da bio: você deixa duas opções de dia e período, e a secretaria confirma.",n=2,fio=CO,pos="60% 40%"),True)
 card("ja_ter_c04","4/7",A("cha",(TQ,CR,CO,CR),"Conversa de <i>acolhimento.</i>","Você conta o que trouxe você até aqui, no seu tempo. Não existe resposta certa.",n=3,raio="#35B3B1"),True)
 card("ja_ter_c05","5/7",F("6255875",(PT,PT,SOL,MA),"Escuta <i>sem julgamento.</i>","O primeiro encontro serve para conhecer você, a sua história e o que você espera.",n=4,fio=SOL),True)
 card("ja_ter_c06","6/7",A("passos",(BE,CR,SOL,MA),"O caminho é <i>combinado com você.</i>","Psicoterapia, avaliação ou orientação: presencial na Mooca/SP ou online.",n=5,raio="#C43A63"),True)

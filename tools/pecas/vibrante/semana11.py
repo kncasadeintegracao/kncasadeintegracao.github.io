@@ -6,7 +6,7 @@ import semana as W, organico as O, exp as EX
 from playwright.sync_api import sync_playwright
 JS=open(f"{S}/arte_v5.js").read()
 FRA="#A3234E";W.Q.clear();Q=[]
-K="A Kika responde na hora, pelo site. Para agendar: WhatsApp (11) 94977-2000, de segunda a sexta, das 10h às 16h."
+K="Agende sua consulta pelo link da bio, com a Kika. Ela responde na hora, a qualquer dia e horário."
 OUT=f"{S}/w11";W.OUT=OUT
 def capa(id,bg,ph,shape,title,k="",cta="Arraste →",duo=None,H=1350,seed=1,pg="",fs=None,ct=CR,pos="xMidYMid slice"):
     st=H>1500;spots={TQ:[TQ,"#35B3B1",SOL,PT],SOL:["#FFD86E","#F4872B",RO,"#FFE7A8"],CO:["#F28A3C",FRA,"#FF7A59",SOL],PT:[TQ,"#12757A",SOL,"#0A4A4E"],RO:["#F06A8E",SOL,"#FDD0C6",CO],BE:[CO,"#F06A8E",SOL,"#C43A63"]}[bg]
