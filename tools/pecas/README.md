@@ -107,3 +107,10 @@ Ela quer controle de tudo: todo contato (agendar, valores, grupos, minicursos, s
 - Política de Privacidade: página /privacidade/ (aprovada em 28/12/2026), com link nos rodapés, nos dois formulários da Kika e embaixo da conversa. Se a Kika passar a pedir outro dado ou usar outro serviço, atualizar o texto. Pedidos sem atendimento iniciado: apagar em até 6 meses.
 - Psicopedagogia: serviço ativo no site desde 28/12/2026, sem "Em breve" (pedido dela). A pós dela termina em 5/2/2027: até lá, não a chamar de psicopedagoga nem citar a especialização como concluída.
 - Link direto para o formulário: https://kncasadeintegracao.com/?agendar (usado na saudação do WhatsApp da Kika, 91201-6881).
+
+## NADA REPETIDO (cobrança da Dra. Katheryne em 28/12/2026; vale para TODAS as publicações)
+- Cada desenho, foto, cena, frase e fala aparece UMA vez. Não reutilizar entre carrossel, Reels e story, nem de uma semana para outra. O caderninho (ARTS.caderno) saiu duas vezes em 28/12 e está proibido; o mesmo vale para passos, calendario, semente, sol, espelho, toast, hug, porta, cha, houses, hammock e lua, já usados.
+- Antes de mostrar o quadro da semana: montar uma folha com todas as peças do mês e conferir, lado a lado, desenho por desenho e frase por frase.
+- Textos inteligentes, bem-humorados e para cima. Sempre "crianças, adolescentes, adultos e idosos".
+- Modelo de arte nova: `vibrante/arte_ter29.js` e `ter29.py` (carrossel de 29/12, aprovado por ela em 28/12).
+- Sons: só nos Reels, da natureza, simples e de acordo com a hora (grilinhos nos posts da noite). Carrossel fica sem som.
