@@ -7,7 +7,7 @@ Para mudar a ficha, edite tools/cabecalho.html e rode: python3 tools/cabecalho.p
 import os, re
 
 TITULO = "Psicologia e Neuropsicologia na Mooca/SP | KN Casa de Integração®"
-DESCRICAO = "Clínica multidisciplinar em saúde mental e educação na Mooca/SP. Psicoterapia para crianças, adolescentes e adultos, avaliação psicológica e neuropsicológica, grupos, cursos, supervisão profissional e Clínica-Escola."
+DESCRICAO = "Clínica multidisciplinar em saúde mental e educação na Mooca/SP. Psicoterapia para crianças, adolescentes, adultos e idosos, avaliação psicológica e neuropsicológica, grupos, cursos, supervisão profissional e Clínica-Escola."
 PASTA = os.path.dirname(os.path.abspath(__file__))
 
 
