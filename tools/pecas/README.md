@@ -103,5 +103,6 @@ Ela quer controle de tudo: todo contato (agendar, valores, grupos, minicursos, s
 - Site (pedido da Dra. Katheryne em 28/12/2026): todos os números e links do site são os da Kika (55 11 91201-6881). O 2000 (secretaria) fica só na variável AGENDA do script, no fim do formulário de agendamento. O script abre o formulário certo conforme o texto do link (agendar/marcar, sala de grupos, NR-1, Psicopedagogia).
 - ATENÇÃO: os index_novo de 13/01, 20/01 e 27/01/2027 (status "aguardando") foram feitos sobre uma versão antiga do site, sem o formulário de agendamento da Kika, sem os quadros "Para empresas" (NR-1) e "Psicopedagogia" e ainda com o 2000. Refazer cada um a partir do index.html em vigor antes de mudar para "aprovado".
 - Todo index_novo parte SEMPRE do index.html em vigor (ou do próximo aprovado), nunca de uma base antiga.
+- Política de Privacidade: página /privacidade/ (aprovada em 28/12/2026), com link nos rodapés, nos dois formulários da Kika e embaixo da conversa. Se a Kika passar a pedir outro dado ou usar outro serviço, atualizar o texto. Pedidos sem atendimento iniciado: apagar em até 6 meses.
 - Psicopedagogia está com o selo "Em breve"; tirar só quando ela pedir (e aí incluir na ficha em tools/cabecalho.html).
 - Link direto para o formulário: https://kncasadeintegracao.com/?agendar (usado na saudação do WhatsApp da Kika, 91201-6881).
