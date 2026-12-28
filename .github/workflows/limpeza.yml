@@ -1,0 +1,24 @@
+name: Limpeza das mídias já publicadas
+on:
+  schedule:
+    - cron: "23 7 * * *"      # 4h23, longe dos horários de publicação
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: instagram
+jobs:
+  limpar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apagar cópias publicadas há mais de 7 dias
+        run: python3 tools/limpeza.py apagar
+      - name: Salvar
+        run: |
+          git config user.name "KN Casa de Integração"
+          git config user.email "kncasadeintegracao@gmail.com"
+          git add -A midia
+          if ! git diff --cached --quiet; then
+            git commit -m "Limpeza automática das mídias já publicadas [skip ci]"
+            git pull --rebase -q origin main && git push
+          fi

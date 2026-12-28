@@ -138,6 +138,12 @@ def site_acao(post, pasta):
             mk = linha.split("-->")[0]
             bloco = "<!--IGL:" + linha.split("<!--/IGL-->")[0] + "<!--/IGL-->"
             novo = novo.replace(f"<!--IG:{mk}-->", bloco)
+        try:  # mantém título, descrição e ficha da clínica para os buscadores
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import cabecalho
+            novo = cabecalho.aplicar(novo)
+        except Exception as e:  # nunca impede a atualização do site
+            print("Cabeçalho de busca não aplicado:", e)
         html = novo
     elif post["acao"] == "revelar":
         html = html.replace(f' hidden data-agendado="{post["marcador"]}"', f' data-agendado="{post["marcador"]}"')

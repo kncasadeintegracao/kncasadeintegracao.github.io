@@ -1,0 +1,14 @@
+# KN Casa de Integração® - https://kncasadeintegracao.com
+# Buscadores e a busca do ChatGPT podem ler o site.
+# O uso dos textos para treinar a IA da OpenAI (GPTBot) não é autorizado.
+
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+Sitemap: https://kncasadeintegracao.com/sitemap.xml

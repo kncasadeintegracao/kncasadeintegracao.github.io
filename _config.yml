@@ -1,0 +1,7 @@
+# Pastas de trabalho do robô: ficam no repositório, mas não são publicadas no site.
+# A pasta midia/ precisa continuar pública, porque o Instagram busca os arquivos nela.
+title: KN Casa de Integração®
+exclude:
+  - posts
+  - tools
+  - README.md
