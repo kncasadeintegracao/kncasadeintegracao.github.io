@@ -162,6 +162,20 @@ def colocar_link_no_site(marcador, link, rotulo="Ver no Instagram"):
         open(INDEX, "w", encoding="utf-8").write(html)
 
 
+def copiar_no_facebook(post, f):
+    """Cópia na Página da KN no Facebook (tools/facebook_pagina.py). Nunca derruba o Instagram."""
+    if "facebook" in post:
+        return
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import facebook_pagina
+        post["facebook"] = facebook_pagina.publicar(post, TOKEN)
+    except Exception as e:  # qualquer falha fica registrada e o robô segue
+        post["facebook"] = {"status": "erro", "erro": str(e)[:400]}
+    salvar(post, f)
+    print("Facebook:", post["facebook"].get("status"))
+
+
 def agora_sp():
     return datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M")
 
@@ -193,6 +207,12 @@ def main():
             info["permissoes"] = [x["permission"] for x in perms if x.get("status") == "granted"]
         except ErroAPI as e:
             info["permissoes"] = "não consultado: " + str(e)[:200]
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import facebook_pagina
+            info["paginas_facebook"] = facebook_pagina.listar_paginas(TOKEN)
+        except Exception as e:
+            info["paginas_facebook"] = "não consultado: " + str(e)[:200]
         json.dump(info, open("posts/_conexao.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         print("Conexão OK:", info)
         return
@@ -217,6 +237,7 @@ def main():
             link = publicar_instagram(post, f)
             colocar_link_no_site(post.get("site_marcador"), link, post.get("rotulo_site", "Ver no Instagram"))
             print("Publicado:", link)
+            copiar_no_facebook(post, f)
         except (ErroAPI, KeyError, OSError) as e:
             post["tentativas"] = post.get("tentativas", 0) + 1
             post["ultimo_erro"] = str(e)[:400]
