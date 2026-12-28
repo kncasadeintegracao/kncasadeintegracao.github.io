@@ -100,5 +100,8 @@ Ela achou as trilhas de music_banda.py "chatas" e pediu sons de natureza, singel
 Ela quer controle de tudo: todo contato (agendar, valores, grupos, minicursos, sala de grupos, palestras, parcerias, currículo) passa pela Kika, que registra no e-mail kncasadeintegracao@gmail.com (FormSubmit, já ativado).
 - Legendas: nunca escrever o WhatsApp 94977-2000 (Dayana) nem outro número. Fechar com "Para agendar, fale com a KN pelo link da bio." (o link da bio é https://kncasadeintegracao.com/?kika).
 - Cartões e imagens: nunca imprimir número de telefone. Usar "Agende pelo link da bio, com a Kika" (ou "fale com a Kika pelo link da bio").
-- Site: botões de agendar podem continuar com o link wa.me do 2000 no HTML; o script da Kika intercepta e abre o formulário de agendamento (nome, WhatsApp, serviço, presencial/online, 2 opções de dia e período). Sala de grupos, palestras e parcerias também são interceptados. O 2000 só aparece no fim do formulário de agendamento.
+- Site (pedido da Dra. Katheryne em 28/12/2026): todos os números e links do site são os da Kika (55 11 91201-6881). O 2000 (secretaria) fica só na variável AGENDA do script, no fim do formulário de agendamento. O script abre o formulário certo conforme o texto do link (agendar/marcar, sala de grupos, NR-1, Psicopedagogia).
+- ATENÇÃO: os index_novo de 13/01, 20/01 e 27/01/2027 (status "aguardando") foram feitos sobre uma versão antiga do site, sem o formulário de agendamento da Kika, sem os quadros "Para empresas" (NR-1) e "Psicopedagogia" e ainda com o 2000. Refazer cada um a partir do index.html em vigor antes de mudar para "aprovado".
+- Todo index_novo parte SEMPRE do index.html em vigor (ou do próximo aprovado), nunca de uma base antiga.
+- Psicopedagogia está com o selo "Em breve"; tirar só quando ela pedir (e aí incluir na ficha em tools/cabecalho.html).
 - Link direto para o formulário: https://kncasadeintegracao.com/?agendar (usado na saudação do WhatsApp da Kika, 91201-6881).

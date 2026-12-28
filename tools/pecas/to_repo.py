@@ -80,7 +80,7 @@ def site_article(art, aid, selo, extra_attr, ig_marker, data_ext, serie=""):
       <div class="rf-texto">
 ''' + "".join(f"        <p>{p}</p>\n" for p in paras) + f'''      </div>
       <div class="rf-acoes">
-        <a class="btn" href="https://wa.me/5511949772000?text=Ol%C3%A1%21%20Li%20o%20texto%20do%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Marcar um atendimento</a>
+        <a class="btn" href="https://wa.me/5511912016881?text=Ol%C3%A1%21%20Li%20o%20texto%20do%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Marcar um atendimento</a>
         <button class="btn ghost" type="button" onclick="window.kikaOpen&&window.kikaOpen()">Conversar com a Kika</button>
         <!--IG:{ig_marker}-->
       </div>
