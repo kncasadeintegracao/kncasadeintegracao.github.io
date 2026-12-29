@@ -1,6 +1,6 @@
 # Sons de ambiente para Reels, no lugar de música (pedido da Dra. Katheryne em 23/12/2026: as trilhas de banda ficaram "chatas").
 # Padrão para Reels até a Dra. Katheryne pedir outra coisa (23/12/2026): sons de natureza, singelos. Ela aprovou mar, mar com brilhos e chuva leve.
-# Tudo sintetizado aqui, sem gravação de terceiros. Uso: python3 ambiente.py saida.wav duracao estilo   (estilo: mar | chuva | brilhos | passaros | riacho | sinos | grilos)
+# Tudo sintetizado aqui, sem gravação de terceiros. Uso: python3 ambiente.py saida.wav duracao estilo   (estilo: mar | chuva | brilhos | passaros | riacho | sinos | grilos | vidro | mata)
 import sys,wave,numpy as np
 from scipy.signal import butter,lfilter
 sr=44100;d=float(sys.argv[2]);est=sys.argv[3];n=int(sr*d);rng=np.random.default_rng(23);t=np.arange(n)/sr
@@ -76,6 +76,23 @@ def grilos(ch):
             i=int((p+j*.28)*sr);m=int(.16*sr);u=np.arange(m)/sr;e=min(m,n-i)
             if e>0:x[i:i+e]+=(np.sin(2*np.pi*(410-160*u)*u)*(.6+.4*np.sin(2*np.pi*46*u))*np.sin(np.pi*u/u[-1])**2*.045*(1,.7)[ch])[:e]
         p+=q.uniform(4.5,7)
+    return x
+def vidro(ch):   # chuva mansa no vidro do carro, com pingos soltos e trovoada bem longe
+    x=lp(chuva(ch),2600)*.9+lp(rng.standard_normal(n),900)*.05
+    for k in range(int(d*7)):
+        i=int(rng.uniform(0,n-5000));m=int(rng.uniform(900,2200));u=np.arange(m)/sr;f=rng.uniform(700,1500)
+        x[i:i+m]+=np.sin(2*np.pi*f*(1-u*3)*u)*np.exp(-u*rng.uniform(90,160))*rng.uniform(.05,.14)
+    for p in (6.5,17):
+        i=int(p*sr);m=min(int(4*sr),n-i);u=np.arange(m)/sr;x[i:i+m]+=hp(lp(rng.standard_normal(m),260),90)*np.sin(np.pi*u/u[-1])**2*.22
+    return x
+def mata(ch):    # vento nas folhas, grilos ao longe e sapinhos
+    v=bp(rng.standard_normal(n),500,5000)*.07*(.45+.55*np.sin(2*np.pi*t/9+ch*.4)**2);x=v+grilos(ch)*.35;q=np.random.default_rng(77);p=1.4
+    while p<d-1.5:
+        f=q.uniform(520,760);r=q.integers(2,5)
+        for j in range(r):
+            i=int((p+j*.21)*sr);m=int(.11*sr);u=np.arange(m)/sr;e=min(m,n-i)
+            if e>0:x[i:i+e]+=(np.sin(2*np.pi*(f+500*u)*u)*(.55+.45*np.sin(2*np.pi*70*u))*np.sin(np.pi*u/u[-1])**1.5*.09*(1,.65)[(ch+j)%2])[:e]
+        p+=q.uniform(1.8,3.6)
     return x
 if est=='mar':L=[ondas(c) for c in range(2)]
 elif est=='chuva':L=[chuva(c) for c in range(2)]
