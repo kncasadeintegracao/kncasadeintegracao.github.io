@@ -2,6 +2,7 @@
 import sys,os,subprocess,math
 only=sys.argv[1:];sys.argv=[sys.argv[0]]
 from vivo import *
+from fundos import Auto
 import vivo,semana as W, organico as O, exp as EX
 W.its=W.its.replace("adolescentes e adultos","adolescentes, adultos e idosos")
 from playwright.sync_api import sync_playwright
@@ -101,17 +102,18 @@ piece("an_dom_c01",1350,0,[dict(html=capa("domc",FRA if False else RO,"cap_corgi
 card("an_dom_c02","2/5",A("cafeteira",(TQ,CR,SOL,MA),"Acorde <i>sem plateia.</i>","Se alguém chamar, responda como Macunaíma: “Ai! que preguiça!”. É literatura, ninguém discute."+FT("Mário de Andrade, Macunaíma, 1928"),n=1,fs=86),True)
 card("an_dom_c03","3/5",F("8417399",(RO,RO,PT,CR),"Não abra <i>o e-mail.</i>","Ferenczi estudou as “neuroses do domingo”: a correria para e o aperto aparece. O e-mail só daria carona a ele."+FT("Neuroses do domingo, 1919"),n=2,fs=86,fio=SOL,pos="50% 50%"),True)
 card("an_dom_c04","4/5",F("6838576",(SOL,SOL,FRA,CR),"Domingo não é <i>véspera.</i>","Descanso não é prêmio de quem produziu. É necessidade da alma. A segunda que espere na calçada.",n=3,fs=86,fio=TQ,pos="50% 50%"),True)
-fech("an_dom_c05","5/5","Amanhã <i>a gente volta!</i>","casa-9.jpg","Mande para quem já está com cara de segunda." if False else "Mande para quem ainda está de chinelo.",(SOL,TQ,CO,FRA,SOL),"Amanhã, 4 de janeiro, a KN Casa de Integração® reabre. A Kika já recebe pedidos de agendamento pelo site e pelo WhatsApp.",["Psicoterapia para todas as idades","Avaliação neuropsicológica","Orientação profissional","NR-1 para empresas"],True)
+fech("an_dom_c05","5/5","Amanhã <i>a gente volta!</i>","casa-4.jpg","Mande para quem já está com cara de segunda." if False else "Mande para quem ainda está de chinelo.",(SOL,TQ,CO,FRA,SOL),"Amanhã, 4 de janeiro, a KN Casa de Integração® reabre. A Kika já recebe pedidos de agendamento pelo site e pelo WhatsApp.",["Psicoterapia para todas as idades","Avaliação neuropsicológica","Orientação profissional","NR-1 para empresas"],True)
 story("an_qua_story",TQ,"#35B3B1","an_qua_capa","Reels novo","Assistir",reel=True)
 story("an_qui_story",FRA,"#C43A63","an_qui_c01","Post novo no feed","Ver o post")
 story("an_sex_story",PT,TQ,"an_sex_c01","Feliz 2027!","Ver o post",y27=True)
 story("an_dom_story",SOL,"#FFCF62","an_dom_c01","Post novo no feed","Ver o post",MA,(PT,CR),y27=True)
+OV={"ano_c01#0":("#0D5F64","confete")}
+FUN=Auto(281,OV)
 MUS={};SEED=dict(an_ter_c02=12,an_ter_c03=23,an_ter_c04=34,an_ter_c05=45,an_ter_c06=56,an_ter_c07=70)
 os.makedirs(f"{S}/w28b",exist_ok=True)
 with sync_playwright() as pw:
     br=pw.chromium.launch(args=["--allow-file-access-from-files"])
     for d in Q:
-        if only and d["id"] not in only:continue
         H=d["H"];h=""
         for i,s in enumerate(d["sc"]):
             if "html" in s:x=s["html"](i) if callable(s["html"]) else s["html"];h+=x if 'class="mesh"' in x else O.org(x,seed=(sum(map(ord,d["id"]))*7%97)+i)
@@ -122,7 +124,9 @@ with sync_playwright() as pw:
                 h+=x
         if d["id"][-4:] in("_c05","_c06","_c07") and "scn" in h and "grid-template-columns" in h:import re as _r;h=_r.sub(r'<svg class="a"[^>]*pointer-events:none">.*?</svg>',"",h,flags=_r.S)
         if d["id"].endswith("_story"):h=re.sub(r'<svg class="a"[^>]*pointer-events:none">.*?</svg>',"",h,flags=re.S)
+        h=FUN(d["id"],h)
         if d["y27"]:h=h.replace("© 2026","© 2027")
+        if only and d["id"] not in only:continue
         f=f"{S}/build/html/w28b_{d['id']}.html";open(f,"w").write(f'<!doctype html><meta charset="utf-8"><style>{FONT}{CSS}{O.CSSX}.tx{{z-index:4}}.scn{{position:absolute;inset:0;overflow:hidden;width:1080px;height:{H}px}}</style><body style="width:1080px;height:{H}px">{EX.DEFS.replace(chr(60)+"filter id="+chr(34)+"rough"+chr(34),chr(60)+"filter x="+chr(34)+"-20%"+chr(34)+" width="+chr(34)+"140%"+chr(34)+" id="+chr(34)+"rough"+chr(34))}{h}<script>{JS};const TM={d["tm"]};{W.R};go(0)</script>')
         pg=br.new_page(viewport=dict(width=1080,height=H));er=[];pg.on("pageerror",lambda e:er.append(str(e)));pg.goto("file://"+f);pg.evaluate("document.fonts.ready");pg.wait_for_timeout(1200)
         for j,a in enumerate(d["tm"]):

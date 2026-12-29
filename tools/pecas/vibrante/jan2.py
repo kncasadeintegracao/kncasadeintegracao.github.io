@@ -2,6 +2,7 @@
 import sys,os,subprocess,math
 only=sys.argv[1:];sys.argv=[sys.argv[0]]
 from vivo import *
+from fundos import Auto
 import vivo,semana as W, organico as O, exp as EX
 W.its=W.its.replace("adolescentes e adultos","adolescentes, adultos e idosos")
 from playwright.sync_api import sync_playwright
@@ -84,7 +85,7 @@ reels("fr_qua",FRA if False else BE,"lago",f"Narciso também {hl('não largava a
  A("narciso",(TQ,CR,SOL,MA),"Era <i>um lago.</i>","No mito contado por Ovídio, ele se encantou tanto com o reflexo que se esqueceu de todo o resto."+FT("Metamorfoses, ano 8"),fs=110),
  F("fe_jogando",(CO,CO,PT,CR),"E não é só <i>com criança.</i>","Sherry Turkle estudou isso: estamos juntos na sala e, ao mesmo tempo, cada um sozinho na sua tela."+FT("Alone together, 2011"),fio=SOL,pos="50% 100%",fs=96),
  A("balanca",(SOL,CR,FRA,CR),"Observe <i>a balança:</i>",lst=["o sono","os amigos","o humor"])],
- W.fim(TQ,"#35B3B1","casa-9.jpg","Dá para combinar, <i>sem guerra.</i>","Orientação a pais na KN Casa de Integração®","Para agendar, link na bio",fs=84),[0,4.4,9.4,14.8,20],57)
+ W.fim(TQ,"#35B3B1","casa-6.jpg","Dá para combinar, <i>sem guerra.</i>","Orientação a pais na KN Casa de Integração®","Para agendar, link na bio",fs=84),[0,4.4,9.4,14.8,20],57)
 # QUINTA 14/1, 19h30
 ft("fr_qui_c01",PT,"fe_tablet","blob",f"4 sinais de que {hl('a tela está pesando',SOL)}","Para guardar","1/7",seed=59,fs=80)
 card("fr_qui_c02","2/7",A("camatela",(PT,"",RO,MA),"Ela foi <i>para a cama.</i>","E o sono, que não gosta de dividir travesseiro, foi embora. A criança demora a dormir e acorda cansada.",n=1,fs=86),True)
@@ -115,12 +116,13 @@ card("fr_dom_c04","4/5",A("pena",(RO,CR,TQ,CR),"Leveza não é <i>descuido.</i>"
 fech("fr_dom_c05","5/5","Deu <i>bingo aí?</i>","casa-4.jpg","Mande para a família e compare as cartelas.",(CO,TQ,SOL,FRA,CO),KK,["Psicoterapia para todas as idades","Orientação a pais","Avaliação psicodiagnóstica","Orientação profissional"],True)
 for a,cor,ray,q in(("seg",PT,TQ,{}),("qui",CO,"#F0693F",{}),("sex",FRA,"#C43A63",{}),("dom",TQ,"#35B3B1",{})):story(f"fr_{a}_story",cor,ray,f"fr_{a}_c01","Post novo no feed","Ver o post",y27=True)
 for a,cor,ray in(("segr",CO,"#F0693F"),("qua",PT,TQ)):story(f"fr_{a}_story",cor,ray,f"fr_{a}_capa","Reels novo","Assistir",reel=True,y27=True)
+OV={}
+FUN=Auto(111,OV)
 MUS={};SEED=dict(an_ter_c02=12,an_ter_c03=23,an_ter_c04=34,an_ter_c05=45,an_ter_c06=56,an_ter_c07=70)
 os.makedirs(f"{S}/jan2",exist_ok=True)
 with sync_playwright() as pw:
     br=pw.chromium.launch(args=["--allow-file-access-from-files"])
     for d in Q:
-        if only and d["id"] not in only:continue
         H=d["H"];h=""
         for i,s in enumerate(d["sc"]):
             if "html" in s:x=s["html"](i) if callable(s["html"]) else s["html"];x=x if 'class="mesh"' in x else O.org(x,seed=(sum(map(ord,d["id"]))*7%97)+i);h+=re.sub(r'<svg class="a"[^>]*pointer-events:none">.*?</svg>',"",x,flags=re.S) if "casa-" in x else x
@@ -131,7 +133,9 @@ with sync_playwright() as pw:
                 h+=x
         if d["id"][-4:] in("_c05","_c06","_c07","_c04") and "scn" in h and "grid-template-columns" in h:import re as _r;h=_r.sub(r'<svg class="a"[^>]*pointer-events:none">.*?</svg>',"",h,flags=_r.S)
         if d["id"].endswith("_story"):h=re.sub(r'<svg class="a"[^>]*pointer-events:none">.*?</svg>',"",h,flags=re.S)
+        h=FUN(d["id"],h)
         if d["y27"]:h=h.replace("© 2026","© 2027")
+        if only and d["id"] not in only:continue
         f=f"{S}/build/html/jan2_{d['id']}.html";open(f,"w").write(f'<!doctype html><meta charset="utf-8"><style>{FONT}{CSS}{O.CSSX}.tx{{z-index:4}}.scn{{position:absolute;inset:0;overflow:hidden;width:1080px;height:{H}px}}</style><body style="width:1080px;height:{H}px">{EX.DEFS.replace(chr(60)+"filter id="+chr(34)+"rough"+chr(34),chr(60)+"filter x="+chr(34)+"-20%"+chr(34)+" width="+chr(34)+"140%"+chr(34)+" id="+chr(34)+"rough"+chr(34))}{h}<script>{JS};const TM={d["tm"]};{W.R};go(0)</script>')
         pg=br.new_page(viewport=dict(width=1080,height=H));er=[];pg.on("pageerror",lambda e:er.append(str(e)));pg.goto("file://"+f);pg.evaluate("document.fonts.ready");pg.wait_for_timeout(1200)
         for j,a in enumerate(d["tm"]):

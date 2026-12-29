@@ -2,6 +2,7 @@
 import sys,os,subprocess,math
 only=sys.argv[1:];sys.argv=[sys.argv[0]]
 from vivo import *
+from fundos import Auto
 import vivo,semana as W, organico as O, exp as EX
 W.its=W.its.replace("adolescentes e adultos","adolescentes, adultos e idosos")
 from playwright.sync_api import sync_playwright
@@ -62,13 +63,13 @@ cv("ja_seg_c01",TQ,"casaacorda",f"A casa acordou. {hl('E você?',SOL)}","Estamos
 card("ja_seg_c02","2/5",A("anfora",(SOL,CR,PT,CR),"Cuidar de si é <i>assunto antigo.</i>","Na Grécia antiga, já era exercício diário, feito com os outros por perto. Foucault contou essa história."+FT("O cuidado de si, 1984"),n=1,fs=86),True)
 card("ja_seg_c03","3/5",A("laranja",(FRA,CR,SOL,MA),"Você tem <i>duas almas.</i>","Uma olha de dentro para fora; a outra, de fora para dentro. Machado comparou a dupla a uma laranja."+FT("O espelho, 1882"),n=2,fs=86),True)
 card("ja_seg_c04","4/5",A("cadeira",(PT,CR,CO,CR),"Reserve lugar <i>para a de dentro.</i>","A de fora já tem agenda cheia. A de dentro só pede uma poltrona e alguém que escute.",n=3,fs=86),True)
-fech("ja_seg_c05","5/5","A porta <i>está aberta!</i>","casa-2b.jpg","Mande para quem esqueceu de se colocar na agenda.",(TQ,CO,SOL,FRA,TQ),"A KN Casa de Integração® voltou. "+KK,["Psicoterapia para todas as idades","Avaliação psicológica e neuropsicológica","Orientação profissional","Psicopedagogia"],True)
+fech("ja_seg_c05","5/5","A porta <i>está aberta!</i>","casa-3.jpg","Mande para quem esqueceu de se colocar na agenda.",(TQ,CO,SOL,FRA,TQ),"A KN Casa de Integração® voltou. "+KK,["Psicoterapia para todas as idades","Avaliação psicológica e neuropsicológica","Orientação profissional","Psicopedagogia"],True)
 # SEGUNDA 4/1, 19h30 · Reels
 reels("ja_segr",PT,"cacto",f"Prometi cuidar de mim. {hl('E agora?',SOL)}",[
  A("camaleao",(SOL,CR,PT,CR),"Comece por <i>se aceitar.</i>","Carl Rogers notou um paradoxo curioso: só quando a gente se aceita como é, consegue mudar."+FT("Tornar-se pessoa, 1961"),fs=100),
  A("pipa",("#1B9A9C","",SOL,MA),"Mude a rota <i>quando ventar.</i>","Cecília Meireles ensinou que viver pede reinvenção. Pipa parada não conhece o céu."+FT("Vaga música, 1942"),fs=100,sc=CR),
  A("regador",(RO,CR,FRA,CR),"E regue o seu <i>primeiro.</i>",lst=["almoçar sentado","andar sem fone","marcar uma conversa"])],
- W.fim(TQ,"#35B3B1","casa-9.jpg","A KN <i>está de volta!</i>","KN Casa de Integração® · Mooca/SP e online","Para agendar, link na bio"),[0,4.4,9.6,14.8,20],33,foto=("cap_flor","arco"))
+ W.fim(TQ,"#35B3B1","casa-7.jpg","A KN <i>está de volta!</i>","KN Casa de Integração® · Mooca/SP e online","Para agendar, link na bio"),[0,4.4,9.6,14.8,20],33,foto=("cap_flor","arco"))
 # TERÇA 5/1, 12h30
 cv("ja_ter_c01",SOL,"porta",f"Primeira consulta: {hl('o que acontece lá?',CO)}","Sem prova oral","1/6",seed=35,ct=MA,fs=80)
 card("ja_ter_c02","2/6",A("balao",(CO,CR,PT,CR),"Você fala <i>com a Kika.</i>","Ela responde a qualquer hora e recebe o seu pedido. Depois, nossa secretaria confirma pelo WhatsApp.",n=1,fs=86),True)
@@ -108,12 +109,13 @@ card("ja_dom_c04","4/5",F("36427365",(CO,CO,PT,CR),"Quem fez <i>você rir?</i>",
 fech("ja_dom_c05","5/5","Boa pescaria <i>e boa semana!</i>","casa-7.jpg","Mande para quem faz ótimas perguntas.",(SOL,TQ,CO,FRA,SOL),KK,["Psicoterapia para todas as idades","Avaliação neuropsicológica","Orientação profissional","Supervisão clínica"],True)
 for a,cor,ray,q in(("seg",FRA,"#C43A63",{}),("qui",CO,"#F0693F",{}),("sex",PT,TQ,{}),("dom",PT,TQ,{})):story(f"ja_{a}_story",cor,ray,f"ja_{a}_c01","Post novo no feed","Ver o post",y27=True)
 for a,cor,ray in(("segr",PT,TQ),("qua",TQ,"#35B3B1")):story(f"ja_{a}_story",cor,ray,f"ja_{a}_capa","Reels novo","Assistir",reel=True,y27=True)
+OV={}
+FUN=Auto(104,OV)
 MUS={};SEED=dict(an_ter_c02=12,an_ter_c03=23,an_ter_c04=34,an_ter_c05=45,an_ter_c06=56,an_ter_c07=70)
 os.makedirs(f"{S}/jan1",exist_ok=True)
 with sync_playwright() as pw:
     br=pw.chromium.launch(args=["--allow-file-access-from-files"])
     for d in Q:
-        if only and d["id"] not in only:continue
         H=d["H"];h=""
         for i,s in enumerate(d["sc"]):
             if "html" in s:x=s["html"](i) if callable(s["html"]) else s["html"];x=x if 'class="mesh"' in x else O.org(x,seed=(sum(map(ord,d["id"]))*7%97)+i);h+=re.sub(r'<svg class="a"[^>]*pointer-events:none">.*?</svg>',"",x,flags=re.S) if "casa-" in x else x
@@ -124,7 +126,9 @@ with sync_playwright() as pw:
                 h+=x
         if d["id"][-4:] in("_c05","_c06","_c07","_c04") and "scn" in h and "grid-template-columns" in h:import re as _r;h=_r.sub(r'<svg class="a"[^>]*pointer-events:none">.*?</svg>',"",h,flags=_r.S)
         if d["id"].endswith("_story"):h=re.sub(r'<svg class="a"[^>]*pointer-events:none">.*?</svg>',"",h,flags=re.S)
+        h=FUN(d["id"],h)
         if d["y27"]:h=h.replace("© 2026","© 2027")
+        if only and d["id"] not in only:continue
         f=f"{S}/build/html/jan1_{d['id']}.html";open(f,"w").write(f'<!doctype html><meta charset="utf-8"><style>{FONT}{CSS}{O.CSSX}.tx{{z-index:4}}.scn{{position:absolute;inset:0;overflow:hidden;width:1080px;height:{H}px}}</style><body style="width:1080px;height:{H}px">{EX.DEFS.replace(chr(60)+"filter id="+chr(34)+"rough"+chr(34),chr(60)+"filter x="+chr(34)+"-20%"+chr(34)+" width="+chr(34)+"140%"+chr(34)+" id="+chr(34)+"rough"+chr(34))}{h}<script>{JS};const TM={d["tm"]};{W.R};go(0)</script>')
         pg=br.new_page(viewport=dict(width=1080,height=H));er=[];pg.on("pageerror",lambda e:er.append(str(e)));pg.goto("file://"+f);pg.evaluate("document.fonts.ready");pg.wait_for_timeout(1200)
         for j,a in enumerate(d["tm"]):

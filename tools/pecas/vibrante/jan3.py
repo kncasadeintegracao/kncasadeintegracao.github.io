@@ -2,6 +2,7 @@
 import sys,os,subprocess,math
 only=sys.argv[1:];sys.argv=[sys.argv[0]]
 from vivo import *
+from fundos import Auto
 import vivo,semana as W, organico as O, exp as EX
 W.its=W.its.replace("adolescentes e adultos","adolescentes, adultos e idosos")
 from playwright.sync_api import sync_playwright
@@ -71,7 +72,7 @@ reels("sp_segr",PT,"",f"Trânsito parado? {hl('Respire comigo.',SOL)}",[
  A("fila",(CO,"",PT,CR),"O engarrafamento <i>que virou bairro</i>","No conto de Julio Cortázar, a fila demora tanto que os motoristas viram vizinhos."+FT("A autoestrada do sul, 1966"),fs=90),
  A("respiro",(SOL,CR,FRA,CR),"Entra em quatro, <i>sai em seis.</i>","O médico Herbert Benson deu nome ao que vem depois: resposta de relaxamento."+FT("The relaxation response, 1975"),fs=96),
  A("coracaocalmo",(TQ,CR,SOL,MA),"Agora, <i>repare:</i>",lst=["o ombro desceu","a mão soltou o volante","o sinal nem abriu"])],
- W.fim(FRA,"#C43A63","casa-9.jpg","Seu caminho pode ter <i>uma pausa</i>","KN Casa de Integração® · Mooca/SP e online","Para agendar, link na bio",fs=84),[0,4.2,9,14.6,20],73,foto=("sp_rain3","blob"))
+ W.fim(FRA,"#C43A63","casa-4.jpg","Seu caminho pode ter <i>uma pausa</i>","KN Casa de Integração® · Mooca/SP e online","Para agendar, link na bio",fs=84),[0,4.2,9,14.6,20],73,foto=("sp_rain3","blob"))
 # TERÇA 19/1, 12h30
 cv("sp_ter_c01",CO,"onibus",f"5 pausas que {hl('cabem no caminho',SOL)}","Para salvar","1/7",seed=75,fs=84,hc="")
 card("sp_ter_c02","2/7",A("borboleta",(RO,"",PT,CR),"Siga <i>uma borboleta.</i>","Rubem Braga seguiu uma, amarela, pelo centro do Rio. Rendeu três crônicas e nenhum minuto perdido."+FT("A borboleta amarela, 1955"),n=1,fs=86),True)
@@ -115,12 +116,13 @@ card("sp_dom_c03","3/4",A("buque",(SOL,CR,FRA,CR),"Um dia comum <i>dá um livro.
 fech("sp_dom_c04","4/4","Em qual estação <i>você desce?</i>","casa-5.jpg","Mande para a sua companhia de viagem.",(FRA,CO,TQ,SOL,FRA),KK,["Psicoterapia para todas as idades","Orientação a pais","Avaliação neuropsicológica","Orientação profissional"],True)
 for a,cor,ray,q in(("seg",FRA,"#C43A63",{}),("qui",TQ,"#35B3B1",{}),("sex",PT,TQ,{}),("dom",CO,"#F0693F",{})):story(f"sp_{a}_story",cor,ray,f"sp_{a}_c01","Post novo no feed","Ver o post",y27=True)
 for a,cor,ray in(("segr",TQ,"#35B3B1"),("qua",FRA,"#C43A63")):story(f"sp_{a}_story",cor,ray,f"sp_{a}_capa","Reels novo","Assistir",reel=True,y27=True)
+OV={}
+FUN=Auto(118,OV)
 MUS={};SEED=dict(an_ter_c02=12,an_ter_c03=23,an_ter_c04=34,an_ter_c05=45,an_ter_c06=56,an_ter_c07=70)
 os.makedirs(f"{S}/jan3",exist_ok=True)
 with sync_playwright() as pw:
     br=pw.chromium.launch(args=["--allow-file-access-from-files"])
     for d in Q:
-        if only and d["id"] not in only:continue
         H=d["H"];h=""
         for i,s in enumerate(d["sc"]):
             if "html" in s:x=s["html"](i) if callable(s["html"]) else s["html"];x=x if 'class="mesh"' in x else O.org(x,seed=(sum(map(ord,d["id"]))*7%97)+i);h+=re.sub(r'<svg class="a"[^>]*pointer-events:none">.*?</svg>',"",x,flags=re.S) if "casa-" in x else x
@@ -131,7 +133,9 @@ with sync_playwright() as pw:
                 h+=x
         if d["id"][-4:] in("_c05","_c06","_c07","_c04") and "scn" in h and "grid-template-columns" in h:import re as _r;h=_r.sub(r'<svg class="a"[^>]*pointer-events:none">.*?</svg>',"",h,flags=_r.S)
         if d["id"].endswith("_story"):h=re.sub(r'<svg class="a"[^>]*pointer-events:none">.*?</svg>',"",h,flags=re.S)
+        h=FUN(d["id"],h)
         if d["y27"]:h=h.replace("© 2026","© 2027")
+        if only and d["id"] not in only:continue
         f=f"{S}/build/html/jan3_{d['id']}.html";open(f,"w").write(f'<!doctype html><meta charset="utf-8"><style>{FONT}{CSS}{O.CSSX}.tx{{z-index:4}}.scn{{position:absolute;inset:0;overflow:hidden;width:1080px;height:{H}px}}</style><body style="width:1080px;height:{H}px">{EX.DEFS.replace(chr(60)+"filter id="+chr(34)+"rough"+chr(34),chr(60)+"filter x="+chr(34)+"-20%"+chr(34)+" width="+chr(34)+"140%"+chr(34)+" id="+chr(34)+"rough"+chr(34))}{h}<script>{JS};const TM={d["tm"]};{W.R};go(0)</script>')
         pg=br.new_page(viewport=dict(width=1080,height=H));er=[];pg.on("pageerror",lambda e:er.append(str(e)));pg.goto("file://"+f);pg.evaluate("document.fonts.ready");pg.wait_for_timeout(1200)
         for j,a in enumerate(d["tm"]):
