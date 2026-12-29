@@ -1,6 +1,6 @@
 # Sons de ambiente para Reels, no lugar de música (pedido da Dra. Katheryne em 23/12/2026: as trilhas de banda ficaram "chatas").
 # Padrão para Reels até a Dra. Katheryne pedir outra coisa (23/12/2026): sons de natureza, singelos. Ela aprovou mar, mar com brilhos e chuva leve.
-# Tudo sintetizado aqui, sem gravação de terceiros. Uso: python3 ambiente.py saida.wav duracao estilo   (estilo: mar | chuva | brilhos | passaros | riacho | sinos)
+# Tudo sintetizado aqui, sem gravação de terceiros. Uso: python3 ambiente.py saida.wav duracao estilo   (estilo: mar | chuva | brilhos | passaros | riacho | sinos | grilos)
 import sys,wave,numpy as np
 from scipy.signal import butter,lfilter
 sr=44100;d=float(sys.argv[2]);est=sys.argv[3];n=int(sr*d);rng=np.random.default_rng(23);t=np.arange(n)/sr
@@ -58,6 +58,24 @@ def sinos(ch):
             s_=(np.sin(2*np.pi*f*u)+.5*np.sin(2*np.pi*f*2.4*u)+.25*np.sin(2*np.pi*f*4.1*u))*np.exp(-u*1.6)*rng.uniform(.06,.13)
             e=min(m,n-i);x[i:i+e]+=s_[:e]
         p+=rng.uniform(1.2,2.6)
+    return x
+def grilos(ch):
+    # noite calma: brisa bem baixa, tres grilinhos em alturas diferentes e um sapinho ao longe
+    q=np.random.default_rng(5);x=hp(lp(q.standard_normal(n),900),200)*.022*(1+.4*np.sin(2*np.pi*t/9+ch))
+    for f0,per,g0,pan,puls in((4350,.92,.17,(1,.45),4),(4820,1.17,.11,(.4,1),3),(3950,1.55,.07,(.8,.8),5)):
+        p=q.uniform(0,.8)
+        while p<d-.5:
+            f=f0*q.uniform(.995,1.005);v=g0*q.uniform(.75,1)*pan[ch]
+            for j in range(puls):
+                i=int((p+j*.042)*sr);m=int(.030*sr);u=np.arange(m)/sr;e=min(m,n-i)
+                if e>0:x[i:i+e]+=((np.sin(2*np.pi*f*u)+.18*np.sin(4*np.pi*f*u))*np.sin(np.pi*u/u[-1])**1.5*v*(.6+.4*j/puls))[:e]
+            p+=per*q.uniform(.92,1.1)+(q.uniform(1,2.2) if q.random()<.12 else 0)
+    p=2.6
+    while p<d-1:
+        for j in range(2):
+            i=int((p+j*.28)*sr);m=int(.16*sr);u=np.arange(m)/sr;e=min(m,n-i)
+            if e>0:x[i:i+e]+=(np.sin(2*np.pi*(410-160*u)*u)*(.6+.4*np.sin(2*np.pi*46*u))*np.sin(np.pi*u/u[-1])**2*.045*(1,.7)[ch])[:e]
+        p+=q.uniform(4.5,7)
     return x
 if est=='mar':L=[ondas(c) for c in range(2)]
 elif est=='chuva':L=[chuva(c) for c in range(2)]
