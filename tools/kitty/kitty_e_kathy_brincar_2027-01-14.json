@@ -1,1 +1,68 @@
-{"foto_kathy": "/home/claude/kncasadeintegracao.github.io/fotos/katheryne-2.jpg", "ano": 2027, "kitty_capa": {"arquivo": "/home/claude/kncasadeintegracao.github.io/tools/kitty/skins/kitty_brincar_2027.jpg", "recorte": [240, 180, 840, 780]}, "fundo_kitty": "linear-gradient(165deg,#EAF8FF,#BFE6F5 55%,#8FD0E8)", "fundo_kathy": "linear-gradient(165deg,#FFFBE6,#FFE9A8 60%,#FFD36B)", "capa": {"selo": "Kathy interpreta", "titulo": "O que a Kitty<br>quis dizer", "corpo": 104, "frase": "Férias e brincadeira:<br>uma habla, a outra interpreta."}, "telas": [{"kitty": "Vocês dão tablet para as crianças… e esquecem da bolinha. AFF…", "foto": "lingua_pidona.webp", "largura": 500, "baixo": -150, "tam": 78}, {"kathy": "Nas férias, a tela vira babá: a casa fica em silêncio e todo mundo descansa um pouco. O problema é quando ela ocupa o lugar de todo o resto.", "tam": 54}, {"kitty": "Eu só brinco com os MEUS brinquedos… QUASE!", "foto": "pidona.webp", "largura": 470, "baixo": -60, "tam": 84}, {"kathy": "Para a psicanalista Françoise Dolto, na criança <i>tudo é linguagem</i>: o corpo, o choro, a brincadeira. Quem senta no chão para brincar também escuta.<div style=\"font-size:32px;margin-top:20px;opacity:.85\"><i>Françoise Dolto, Tudo é linguagem, 1987</i></div>", "tam": 54, "foto": 280}, {"kitty": "O melhor brinquedo do mundo é gente que brinca junto!", "foto": "sorriso_gravata2.webp", "largura": 500, "baixo": -130, "tam": 82}, {"kathy": "Fernando Sabino contava que, se ainda perguntassem o que ele queria ser quando crescesse, a resposta seria: menino. A bolinha ajuda.<div style=\"font-size:32px;margin-top:20px;opacity:.85\"><i>Fernando Sabino, O menino no espelho, 1982</i></div>", "tam": 54, "foto": 280}], "final": {"frase": "Brincar junto também é cuidar.<br>Nestas férias, sente no chão!", "beijo": "Com carinho, Kathy (e Kitty)", "pergunta": "Do que você brincava quando era criança? Conte aqui.", "fonte": "Dolto, F. Tudo é linguagem (1987) · Sabino, F. O menino no espelho (1982)."}}
+{
+ "foto_kathy": "/home/claude/kncasadeintegracao.github.io/fotos/katheryne-2.jpg",
+ "ano": 2027,
+ "kitty_capa": {
+  "arquivo": "/home/claude/kncasadeintegracao.github.io/tools/kitty/skins/kitty_brincar_2027.jpg",
+  "recorte": [
+   240,
+   180,
+   840,
+   780
+  ]
+ },
+ "capa": {
+  "selo": "Kathy interpreta",
+  "titulo": "O que a Kitty<br>quis dizer",
+  "corpo": 104,
+  "frase": "Férias e brincadeira:<br>uma habla, a outra interpreta."
+ },
+ "telas": [
+  {
+   "kitty": "Vocês dão tablet para as crianças… e esquecem da bolinha. AFF…",
+   "foto": "lingua_pidona.webp",
+   "largura": 500,
+   "baixo": -150,
+   "tam": 78
+  },
+  {
+   "kathy": "Nas férias, a tela vira babá: a casa fica em silêncio e todo mundo descansa um pouco. O problema é quando ela ocupa o lugar de todo o resto.",
+   "tam": 54
+  },
+  {
+   "kitty": "Eu só brinco com os MEUS brinquedos… QUASE!",
+   "foto": "pidona.webp",
+   "largura": 470,
+   "baixo": -60,
+   "tam": 84
+  },
+  {
+   "kathy": "Para a psicanalista Françoise Dolto, na criança <i>tudo é linguagem</i>: o corpo, o choro, a brincadeira. Quem senta no chão para brincar também escuta.<div style=\"font-size:32px;margin-top:20px;opacity:.85\"><i>Françoise Dolto, Tudo é linguagem, 1987</i></div>",
+   "tam": 54,
+   "foto": 280
+  },
+  {
+   "kitty": "O melhor brinquedo do mundo é gente que brinca junto!",
+   "foto": "sorriso_gravata2.webp",
+   "largura": 500,
+   "baixo": -130,
+   "tam": 82
+  },
+  {
+   "kathy": "Fernando Sabino contava que, se ainda perguntassem o que ele queria ser quando crescesse, a resposta seria: menino. A bolinha ajuda.<div style=\"font-size:32px;margin-top:20px;opacity:.85\"><i>Fernando Sabino, O menino no espelho, 1982</i></div>",
+   "tam": 54,
+   "foto": 280
+  }
+ ],
+ "final": {
+  "frase": "Brincar junto também é cuidar.<br>Nestas férias, sente no chão!",
+  "beijo": "Com carinho, Kathy (e Kitty)",
+  "pergunta": "Do que você brincava quando era criança? Conte aqui.",
+  "fonte": "Dolto, F. Tudo é linguagem (1987) · Sabino, F. O menino no espelho (1982)."
+ },
+ "tema": "Férias e<br>brincadeira",
+ "capa_kitty": {
+  "foto": "risada3.webp",
+  "largura": 640,
+  "baixo": 285
+ }
+}

@@ -1,6 +1,6 @@
 # Sons de ambiente para Reels, no lugar de música (pedido da Dra. Katheryne em 23/12/2026: as trilhas de banda ficaram "chatas").
 # Padrão para Reels até a Dra. Katheryne pedir outra coisa (23/12/2026): sons de natureza, singelos. Ela aprovou mar, mar com brilhos e chuva leve.
-# Tudo sintetizado aqui, sem gravação de terceiros. Uso: python3 ambiente.py saida.wav duracao estilo   (estilo: mar | chuva | brilhos | passaros | riacho | sinos | grilos | vidro | mata)
+# Tudo sintetizado aqui, sem gravação de terceiros. Uso: python3 ambiente.py saida.wav duracao estilo   (estilo: mar | chuva | brilhos | passaros | riacho | sinos | grilos | vidro | mata | fogueira)
 import sys,wave,numpy as np
 from scipy.signal import butter,lfilter
 sr=44100;d=float(sys.argv[2]);est=sys.argv[3];n=int(sr*d);rng=np.random.default_rng(23);t=np.arange(n)/sr
@@ -94,6 +94,15 @@ def mata(ch):    # vento nas folhas, grilos ao longe e sapinhos
             if e>0:x[i:i+e]+=(np.sin(2*np.pi*(f+500*u)*u)*(.55+.45*np.sin(2*np.pi*70*u))*np.sin(np.pi*u/u[-1])**1.5*.09*(1,.65)[(ch+j)%2])[:e]
         p+=q.uniform(1.8,3.6)
     return x
+def fogueira(ch):   # fogueira calma: sopro do fogo, estalinhos de lenha e um grilo distante
+    q=np.random.default_rng(31);x=hp(lp(q.standard_normal(n),650),120)*.07*(1+.35*np.sin(2*np.pi*t/5.3)+.2*np.sin(2*np.pi*t/1.9+ch))
+    p=.2
+    while p<d-.6:   # estalos em grupinhos
+        for j in range(q.integers(1,6)):
+            i=int((p+j*q.uniform(.02,.09))*sr);m=int(q.uniform(120,700));g=q.uniform(.08,.42)*np.exp(-np.arange(m)/(m/6))
+            if i+m<n:x[i:i+m]+=bp(q.standard_normal(m+64),q.uniform(700,1800),q.uniform(3500,7000))[64:]*g*(1 if (j+ch)%2 else .6)
+        p+=q.uniform(.12,.75)
+    return x+grilos(ch)*.22
 if est=='mar':L=[ondas(c) for c in range(2)]
 elif est=='chuva':L=[chuva(c) for c in range(2)]
 elif est=='brilhos':L=[ondas(c)*.55+brilhos(c) for c in range(2)]
