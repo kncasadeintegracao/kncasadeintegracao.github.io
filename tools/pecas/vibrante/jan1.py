@@ -76,7 +76,7 @@ card("ja_ter_c02","2/6",A("balao",(CO,CR,PT,CR),"Você fala <i>com a Kika.</i>",
 card("ja_ter_c03","3/6",A("novelo",(TQ,CR,FRA,CR),"Comece <i>por qualquer ponta.</i>","Rubem Alves sonhava com um curso de “escutatória”. Aqui, essa matéria é obrigatória. Para nós, claro."+FT("O amor que acende a lua, 1999"),n=2,fs=86),True)
 card("ja_ter_c04","4/6",A("guardachuva",(PT,"",RO,MA),"O que pesa <i>encontra companhia.</i>","Bion mostrou que o sentimento difícil fica mais pensável quando alguém o acolhe junto com a gente."+FT("Aprender com a experiência, 1962"),n=3,fs=80),True)
 card("ja_ter_c05","5/6",A("placa",("#8ED6D2" if False else TQ,"",SOL,MA),"O caminho é <i>combinado.</i>","Adultos e idosos: presencial, online ou nos dois formatos. Crianças e adolescentes: presencial, na Mooca/SP.",n=4,fs=86),True)
-fech("ja_ter_c06","6/6","Vamos <i>conversar?</i>","casa-6.jpg","Mande para quem está ensaiando esse primeiro passo.",(CO,TQ,SOL,FRA,CO),KK,["Psicoterapia para todas as idades","Avaliação psicodiagnóstica","Orientação a pais","Orientação profissional"],True)
+fech("ja_ter_c06","6/6","Vamos <i>conversar?</i><br><span style=\"font-size:.7em\">Agende sua consulta</span>","casa-6.jpg","Mande para quem está ensaiando esse primeiro passo.",(CO,TQ,SOL,FRA,CO),KK,["Psicoterapia para todas as idades","Avaliação psicodiagnóstica","Orientação a pais","Orientação profissional"],True)
 # QUARTA 6/1, 19h30 · Reels
 reels("ja_qua",CO,"lagarta",f"“Quem é você?”, {hl('perguntou a Lagarta',SOL)}",[
  A("espelhinho",(FRA,CR,RO,MA),"Alice <i>não soube responder.</i>","Acontece com todo mundo. Há fases em que a gente se olha e só encontra perguntas."+FT("Lewis Carroll, Alice no País das Maravilhas, 1865"),fs=100),
