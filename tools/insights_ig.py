@@ -48,6 +48,27 @@ for m in media.get("data", []):
                      for d in ins.get("data", [])} if "data" in ins else ins
     posts.append(m)
 out["posts"] = posts if posts else media
+
+# Posts fixados no perfil (antigos demais para os últimos 100): legenda inteira e números
+FIXADOS = ("DUL36VWkVFT", "DfkQYBBGfoF", "DT5QoKMEU3D")
+fix, pag, cur = [], media, None
+for _ in range(8):
+    for m in pag.get("data", []):
+        if any(c in (m.get("permalink") or "") for c in FIXADOS):
+            d = call(m["id"], fields="id,timestamp,media_type,media_product_type,like_count,comments_count,permalink,caption")
+            d["insights"] = {}
+            for met in ("reach", "views", "saved", "shares", "total_interactions", "profile_visits", "follows",
+                        "ig_reels_avg_watch_time"):
+                i = call(f"{m['id']}/insights", metric=met)
+                if i.get("data"):
+                    x = i["data"][0]
+                    d["insights"][met] = x.get("values", [{}])[0].get("value", x.get("total_value", {}).get("value"))
+            fix.append(d)
+    cur = ((pag.get("paging") or {}).get("cursors") or {}).get("after")
+    if len(fix) >= len(FIXADOS) or not cur:
+        break
+    pag = call(f"{IG}/media", fields="id,permalink", limit=100, after=cur)
+out["fixados"] = fix
 def limpa(o):
     if isinstance(o, dict): return {k: limpa(v) for k, v in o.items() if k != "paging"}
     if isinstance(o, list): return [limpa(v) for v in o]
