@@ -15,5 +15,6 @@ A chave do Instagram fica no segredo `IG_TOKEN` do GitHub (nunca neste repositó
 - Quinta 12h30: SÓ a Kitty (Reels da Kitty, "Kathy interpreta" e os stories da Kitty). Nada depois disso.
 - Sexta 12h30: carrossel leve (texto dela no site 12h29). Sábado 12h30: carrossel especial, só quando valer a pena, além dos stories de pergunta (10h30) e de agendamento (17h). Domingo 19h30: carrossel para guardar.
 - Vídeo gravado por ela é a estrela do dia; a peça daquele dia vai para a reserva. Post especial de data também ocupa o lugar da peça do dia.
-- Nada de story que só avisa "post novo". Ficam os da Kitty, os de sábado e os de datas especiais.
+- Story de segunda, 19h30 (aprovado em 30/12/2026): "Boa noite, segunda-feira!", uma pergunta ou frase curta e bem-humorada sobre o tema da semana, com desenho próprio animado, dois autores conferidos, sem som, sem repetir desenho, frase nem autor do mês. Modelo: `tools/pecas/vibrante/stories_segunda.py`; mídias em `midia/2027-01-stories-segunda/`.
+- Nada de story que só avisa "post novo". Ficam o de segunda, os da Kitty, os de sábado e os de datas especiais.
 - `"status": "reserva"`: peça pronta e guardada; o robô não publica. Usar em fevereiro, com a aprovação dela, no tema em que couber. `"suspenso"`: não sai.
