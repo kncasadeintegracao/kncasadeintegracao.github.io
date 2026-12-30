@@ -23,6 +23,7 @@ Fotos da casa: `fotos/` deste repositório.
 - `aniv.py`: exemplo de carrossel especial (1 ano da KN).
 
 ## Regras combinadas (resumo)
+ATENÇÃO: desde 30/12/2026 vale a grade "uma estrela por dia" de `posts/LEIAME.md`, que prevalece sobre os horários abaixo.
 Horários: carrossel/post único 12h30 em dia útil (domingo 19h30); Reels 19h30; story 5 min depois; sábado só stories.
 Selo discreto no topo (logo KN + "Katheryne Solange Muniz Nazer – RT" + credenciais), rodapé com @kncasadeintegracao e site.
 Legendas terminam com assinatura, slogan e "© 2026 KN Casa de Integração®. Todos os direitos reservados."

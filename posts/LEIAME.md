@@ -9,7 +9,11 @@ A chave do Instagram fica no segredo `IG_TOKEN` do GitHub (nunca neste repositó
 - `tools/cabecalho.py` põe no `index.html` o título, a descrição e a ficha da clínica. O robô já faz isso ao trocar a página; quem alterar o `index.html` diretamente deve rodar `python3 tools/cabecalho.py` antes de publicar.
 - As pastas `posts/` e `tools/` não são publicadas no site (`_config.yml`); `midia/` precisa continuar pública para o Instagram.
 
-## Regra da quinta (pedido da Dra. Katheryne em 30/12/2026; prevalece sobre grades anteriores)
-- Quinta-feira é só da Kitty: Reels da Kitty, "Kathy interpreta" e os stories da Kitty. Nenhum outro carrossel, Reels ou story nesse dia.
-- Uma publicação não pode ofuscar a outra: não pôr duas peças de destaque no mesmo dia.
-- `"status": "reserva"` ou `"suspenso"`: o robô não publica; esperar a nova data aprovada por ela.
+## Grade "uma estrela por dia" (aprovada pela Dra. Katheryne em 30/12/2026; prevalece sobre qualquer grade anterior)
+- Uma publicação não pode ofuscar a outra: uma só peça de destaque por dia.
+- Segunda 12h30: carrossel que abre o tema. Terça 12h30: carrossel prático. Quarta 19h30: Reels (reflexão no site 19h29).
+- Quinta 12h30: SÓ a Kitty (Reels da Kitty, "Kathy interpreta" e os stories da Kitty). Nada depois disso.
+- Sexta 12h30: carrossel leve (texto dela no site 12h29). Sábado 12h30: carrossel especial, só quando valer a pena, além dos stories de pergunta (10h30) e de agendamento (17h). Domingo 19h30: carrossel para guardar.
+- Vídeo gravado por ela é a estrela do dia; a peça daquele dia vai para a reserva. Post especial de data também ocupa o lugar da peça do dia.
+- Nada de story que só avisa "post novo". Ficam os da Kitty, os de sábado e os de datas especiais.
+- `"status": "reserva"`: peça pronta e guardada; o robô não publica. Usar em fevereiro, com a aprovação dela, no tema em que couber. `"suspenso"`: não sai.

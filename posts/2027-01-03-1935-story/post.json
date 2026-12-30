@@ -2,5 +2,6 @@
   "agendar_para": "2027-01-03T19:30:00-03:00",
   "tipo": "story",
   "midia": "midia/2026-12-sonhos/an_dom_story.mp4",
-  "status": "aprovado"
+  "status": "suspenso",
+  "observacao": "Story que só avisava \"post novo\": retirado a pedido da Dra. Katheryne em 30/12/2026"
 }
