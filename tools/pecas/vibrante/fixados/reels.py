@@ -13,7 +13,7 @@ def monta(pref,TS):
         b+=f'<div class="cena" id="c{i}">{bg}<div class="cx">{re_}</div>{foot(fc,"",222)}</div>'
     js='''<script>const TS=%s,E=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);window.F=t=>{for(let i=0;i<TS.length-1;i++){const e=document.getElementById('c'+i),a=TS[i],z=TS[i+1],on=t>=a&&t<z+.6;e.style.display=on?'block':'none';if(!on)continue;e.style.zIndex=i;const u=t-a,v=Math.min(1,u/(z-a));if(i){const k=E(u/.55);e.style.clipPath=i%%2?`circle(${k*125}%% at 50%% 35%%)`:`inset(0 0 0 ${(1-k)*100}%%)`}e.querySelectorAll('.cx img').forEach(m=>{m.style.transformOrigin="50%% 100%%";m.style.scale=1+(m.classList.contains("ph")?.045:.025)*v});e.querySelectorAll('.tag').forEach((m,j)=>m.style.rotate=(1.6*Math.sin(t*2+j))+'deg');const x=e.querySelector('.tx');if(i){const k=E((u-.3)/.6);x.style.opacity=k;x.style.translate=`0 ${(1-k)*50}px`}const p=e.querySelector('.pill');if(p)p.style.scale=1+.03*Math.sin(t*4)}}</script>'''%TS
     return pg(H,'<style>.cena{position:absolute;inset:0;overflow:hidden}.cx{position:absolute;left:0;top:%dpx;width:1080px;height:1350px}</style>'%OFF+b+js)
-CF={'k':([0,3.2,10.2,17.6,25.8,31.6,38],'riacho'),'b':([0,3.2,10,17.2,23.6,29.4,36],'brilhos')}
+CF={'k':([0,4.6,11.6,19,27.2,33,39.4],'riacho'),'b':([0,3.2,10,17.2,23.6,29.4,36],'brilhos')}
 with sync_playwright() as p:
     br=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--allow-file-access-from-files'])
     for pref in sys.argv[2:]:
