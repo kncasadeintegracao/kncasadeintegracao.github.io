@@ -3,5 +3,6 @@
   "tipo": "site",
   "acao": "revelar",
   "marcador": "texto-primeiro",
-  "status": "aprovado"
+  "status": "publicado",
+  "publicado_em": "2027-01-01 15:32"
 }
